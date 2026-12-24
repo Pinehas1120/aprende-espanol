@@ -1,16 +1,12 @@
-import { classNames } from "../utils/classNames.js";
+import { useSelectedInView } from "../hooks/useSelectedInView.js";
 
 /** `topics`: [{ id, name, cardCount }] */
 export function TopicSelector({ topics, selectedId, onSelect }) {
+  const rowRef = useSelectedInView(selectedId);
   return (
-    <div className="topic-selector">
+    <div ref={rowRef} className="topic-selector" role="group" aria-label="Pilih topik">
       {topics.map(({ id, name, cardCount }) => (
-        <button
-          key={id}
-          type="button"
-          className={classNames(id === selectedId && "active")}
-          onClick={() => onSelect(id)}
-        >
+        <button key={id} type="button" aria-pressed={id === selectedId} onClick={() => onSelect(id)}>
           {name}
           <small>{cardCount} kartu</small>
         </button>

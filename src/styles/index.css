@@ -1,5 +1,7 @@
 @import "./tokens.css";
+@import "./fonts.css";
 @import "./base.css";
 @import "./components.css";
+@import "./layout.css";
+@import "./pages.css";
 @import "./features.css";
-@import "./desktop.css";

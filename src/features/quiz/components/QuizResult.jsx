@@ -1,3 +1,4 @@
+import { ProgressRing } from "../../../components/ProgressRing.jsx";
 import { ReviewItem } from "./ReviewItem.jsx";
 
 const GOOD_SCORE = 70;
@@ -15,28 +16,34 @@ export function QuizResult({ quiz, onOpenFlashcards }) {
 
   return (
     <>
-      <h2>Hasil kuis</h2>
-      <div className="big-score">
-        {correctCount} / {results.length}
-      </div>
-      <div className="footnote">
-        {percentage}% benar. {getMessage(percentage)}
-      </div>
-      <div className="button-row result-actions">
-        <button type="button" className="active" onClick={quiz.close}>
-          Pilih materi lagi
-        </button>
-        <button type="button" onClick={quiz.restart}>
-          Ulangi kuis
-        </button>
-        {wrongCount > 0 && (
-          <button type="button" onClick={quiz.retryWrong}>
-            Ulangi yang salah ({wrongCount})
-          </button>
-        )}
-        <button type="button" onClick={onOpenFlashcards}>
-          Ke flashcard
-        </button>
+      <div className="result-summary">
+        <ProgressRing value={percentage}>
+          <span className="big-score">
+            {correctCount} / {results.length}
+          </span>
+        </ProgressRing>
+        <div>
+          <h2>Hasil kuis</h2>
+          <p>
+            {percentage}% benar. {getMessage(percentage)}
+          </p>
+          <div className="button-row">
+            {wrongCount > 0 && (
+              <button type="button" className="button primary" onClick={quiz.retryWrong}>
+                Ulangi yang salah ({wrongCount})
+              </button>
+            )}
+            <button type="button" className={wrongCount ? "button" : "button primary"} onClick={quiz.close}>
+              Pilih materi lagi
+            </button>
+            <button type="button" className="button" onClick={quiz.restart}>
+              Ulangi kuis
+            </button>
+            <button type="button" className="button" onClick={onOpenFlashcards}>
+              Ke flashcard
+            </button>
+          </div>
+        </div>
       </div>
       <h2>Review jawaban</h2>
       <ul className="review-list">

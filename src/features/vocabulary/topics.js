@@ -1,3 +1,5 @@
+import { TOPIC_DETAILS } from "./data/topicDetails.js";
+
 /**
  * Topik dan kategorinya, dalam urutan tampil.
  * Kategori pertama tiap topik memuat semua kartunya. `includes` menandai kategori gabungan.
@@ -5,6 +7,7 @@
 const topic = (id, name, allId, categories, combined = []) => ({
   id,
   name,
+  ...TOPIC_DETAILS[id],
   allCategoryId: allId,
   categories: [
     { id: allId, label: "Semua", includes: categories.map((category) => category.id) },
@@ -68,4 +71,6 @@ const TOPIC_BY_ID = new Map(TOPICS.map((item) => [item.id, item]));
 const CATEGORY_BY_ID = new Map(TOPICS.flatMap((item) => item.categories).map((category) => [category.id, category]));
 
 export const getTopic = (topicId) => TOPIC_BY_ID.get(topicId);
+/** Semua kategori sebuah topik kecuali “Semua”, sebagai bab materi. */
+export const getChapters = (topicId) => getTopic(topicId).categories.slice(1);
 export const getCategory = (categoryId) => CATEGORY_BY_ID.get(categoryId);

@@ -1,27 +1,83 @@
+/*
+ * Design token. Titik henti yang dipakai semua berkas:
+ * 768px tablet (kolom ikon), 1024px laptop (sidebar), 1280px desktop (sidebar lebar).
+ */
 :root {
-  --bg: #f6f3ee;
-  --card: #fffdf9;
-  --ink: #1d2433;
-  --muted: #6b7384;
-  --line: #d9d3c7;
-  --accent: #1f5f8b;
-  --correct: #2e7d4f;
-  --wrong: #b5472f;
-  --font-body: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  /* Warna */
+  --color-primary: #245b48;
+  --color-primary-dark: #293c35;
+  --color-primary-soft: #e8eee9;
+  --color-background: #f7f5ef;
+  --color-surface: #ffffff;
+  --color-accent: #e8a45b;
+  --color-accent-soft: #fbf1e4;
+  --color-text-primary: #293c35;
+  --color-text-secondary: #55655e;
+  --color-text-on-dark: #ffffff;
+  --color-border: #dce5dd;
+  --color-border-strong: #b4c4b9;
+  --color-success: #245b48;
+  --color-success-soft: #e8eee9;
+  --color-error: #b85c50;
+  --color-error-dark: #96443a; /* teks: kontras cukup di atas latar merah muda */
+  --color-error-soft: #f8ecea;
+
+  /* Tipografi */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-word: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+
+  /* Spasi */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+
+  /* Bentuk */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgb(41 60 53 / 0.06);
+  --shadow-md: 0 8px 24px rgb(41 60 53 / 0.08);
+  --control-height: 44px;
+  --transition: 180ms ease;
+
+  /* Tata letak */
+  --nav-width: 0px;
+  --bottom-nav-height: 64px;
+  --content-width: 1360px;
+
   color-scheme: light;
 }
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --bg: #14181f;
-    --card: #1e242e;
-    --ink: #eef0f4;
-    --muted: #9aa3b4;
-    --line: #323a48;
-    --accent: #6db3e0;
-    --correct: #6cc58d;
-    --wrong: #e5826b;
-    color-scheme: dark;
+    --nav-width: 104px;
+    --bottom-nav-height: 0px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --nav-width: 224px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --nav-width: 264px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
   }
 }

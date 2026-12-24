@@ -1,4 +1,4 @@
-# Aprende español
+# La Rutina – Aprende español
 
 Aplikasi flashcard dan kuis bahasa Spanyol (Spanyol Eropa) untuk penutur bahasa Indonesia, dibuat dengan React dan Vite.
 
@@ -10,7 +10,9 @@ Aplikasi flashcard dan kuis bahasa Spanyol (Spanyol Eropa) untuk penutur bahasa 
 - **Ser y estar**: 46 kartu konjugasi dan pemakaian ser / estar
 - **Penjelasan AI** dan **Conversación**: membuka Claude di tab baru dengan pertanyaan yang sudah terisi
 
-Status "sudah hafal" belum disimpan permanen dan hilang saat halaman dimuat ulang.
+Halamannya: Beranda, Materi, Flashcard, Kuis, Conversación, dan Progres. Tampilannya hanya mode terang dan menyesuaikan diri dari ponsel 320px sampai layar 1920px.
+
+Status "sudah hafal" dan hasil kuis belum disimpan permanen dan hilang saat halaman dimuat ulang.
 
 ## Instalasi
 
@@ -46,23 +48,27 @@ Pengaturan sekali saja, **sebelum** kode ini masuk ke `main`: di GitHub, buka **
 ```
 public/                 favicon dan robots.txt
 src/
-  components/           elemen UI yang dipakai ulang
+  assets/               font (Inter, Plus Jakarta Sans; lisensi OFL) dan pola azulejo
+  components/           elemen UI yang dipakai ulang, termasuk kerangka navigasi (AppShell)
   features/
     vocabulary/         database kartu, konjugasi, materi (data/ berisi kosakatanya)
     flashcards/         tumpukan kartu, filter, status hafal
     quiz/               alur kuis, pembuatan soal dan pengecoh
+    progress/           hitungan kartu hafal, hasil kuis, ubin progres
     ai-tutor/           tombol dan prompt penjelasan AI
     conversation/       situasi dan prompt percakapan
-  hooks/                hook React yang dipakai bersama
-  pages/                halaman aplikasi
+  hooks/                hook React bersama; useLearningSession memegang keadaan semua halaman
+  pages/                satu berkas untuk tiap halaman, didaftarkan di App.jsx
   services/             tautan ke Claude
-  styles/               warna, gaya dasar, komponen, fitur, tampilan laptop
+  styles/               token desain, font, gaya dasar, komponen, tata letak, halaman, fitur
   utils/                fungsi bantu murni
   main.jsx, App.jsx     titik masuk dan komponen utama
 tests/                  uji data kartu dan soal kuis
 ```
 
-`src/assets/` belum ada karena aplikasi ini hanya memakai emoji. Buat folder itu saat gambar atau font pertama ditambahkan.
+## Design system
+
+Semua warna, ukuran huruf, spasi, sudut, dan bayangan ada di `src/styles/tokens.css`. Berkas CSS lain memakai `var(--…)`, bukan nilai warna langsung. Titik henti: 768px (kolom ikon), 1024px (sidebar), 1280px (sidebar lebar).
 
 ## Menambah kartu
 

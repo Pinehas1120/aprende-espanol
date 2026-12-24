@@ -77,6 +77,7 @@ export function useFlashcards({ initialTopicId, knownCards }) {
     position: deck.length ? index + 1 : 0,
     deckSize: deck.length,
     openTopic: (topicId) => rebuild(topicFilters(topicId)),
+    openCategory: (id) => rebuild({ categoryId: id, mastery: "all" }),
     selectCategory: (id) => rebuild({ categoryId: id }),
     selectMastery: (value) => rebuild({ mastery: value }),
     rebuild: () => rebuild(),

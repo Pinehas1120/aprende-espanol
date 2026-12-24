@@ -1,4 +1,6 @@
+import { Icon } from "../../../components/Icon.jsx";
 import { InfoPanel } from "../../../components/InfoPanel.jsx";
+import { ProgressBar } from "../../../components/ProgressBar.jsx";
 import { useKeyboardShortcuts } from "../../../hooks/useKeyboardShortcuts.js";
 import { AiActions, createCardRequest, createLessonRequest } from "../../ai-tutor/index.js";
 import { getCardDetailsHtml, getCardsByTopic, getLessonHtml, getTopic } from "../../vocabulary/index.js";
@@ -7,7 +9,7 @@ import { Flashcard } from "./Flashcard.jsx";
 import { MasteryFilter } from "./MasteryFilter.jsx";
 
 export function Flashcards({ topicId, flashcards, isKnown }) {
-  const { card, categoryId, mastery, isFlipped, isReversed } = flashcards;
+  const { card, categoryId, mastery, isFlipped, isReversed, position, deckSize } = flashcards;
   const topicCards = getCardsByTopic(topicId);
   const knownCount = topicCards.filter((topicCard) => isKnown(topicCard.id)).length;
 
@@ -29,57 +31,69 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
   return (
     <section className="flashcards">
       <CategoryFilter topicId={topicId} selectedId={categoryId} onSelect={flashcards.selectCategory} />
-      <div className="button-row deck-actions">
-        <button type="button" onClick={flashcards.toggleDirection}>
-          {isReversed ? "Indonesia → Spanyol" : "Spanyol → Indonesia"}
-        </button>
-        <button type="button" onClick={flashcards.shuffle}>
-          Acak
-        </button>
+
+      <div className="flashcard-stage">
+        <div className="deck-toolbar">
+          <button type="button" className="button quiet" onClick={flashcards.toggleDirection}>
+            <Icon name="swap" />
+            {isReversed ? "Indonesia → Spanyol" : "Spanyol → Indonesia"}
+          </button>
+          <button type="button" className="button quiet" onClick={flashcards.shuffle}>
+            <Icon name="shuffle" />
+            Acak
+          </button>
+        </div>
+        <Flashcard
+          card={card}
+          isFlipped={isFlipped}
+          isReversed={isReversed}
+          isKnown={Boolean(card && isKnown(card.id))}
+          mastery={mastery}
+          onFlip={flashcards.flip}
+        />
+        <div className="deck-navigation">
+          <button type="button" className="button icon-only" aria-label="Sebelumnya" onClick={flashcards.previous}>
+            <Icon name="previous" />
+          </button>
+          <div className="deck-position">
+            <span className="position">
+              {position}/{deckSize}
+            </span>
+            <ProgressBar value={deckSize ? (position / deckSize) * 100 : 0} label="Posisi di tumpukan kartu" />
+          </div>
+          <button type="button" className="button icon-only" aria-label="Berikutnya" onClick={flashcards.next}>
+            <Icon name="next" />
+          </button>
+        </div>
+        <div className="mastery-actions">
+          <button type="button" className="button negative" disabled={!card} onClick={() => flashcards.mark(false)}>
+            <Icon name="repeat" />
+            Belum hafal
+          </button>
+          <button type="button" className="button primary" disabled={!card} onClick={() => flashcards.mark(true)}>
+            <Icon name="check" />
+            Sudah hafal
+          </button>
+        </div>
+        <InfoPanel
+          key={`details-${card?.id}`}
+          title="Catatan tata bahasa"
+          html={card && getCardDetailsHtml(card)}
+          hidden={!isFlipped}
+        />
       </div>
-      <MasteryFilter selected={mastery} onSelect={flashcards.selectMastery} />
-      <InfoPanel
-        key={`lesson-${categoryId}-${mastery}`}
-        title="Materi: rumus dan penjelasan"
-        html={getLessonHtml(categoryId)}
-      />
-      {/* key baru = kartu baru tanpa animasi balik, supaya jawaban kartu berikutnya tidak sempat terlihat */}
-      <Flashcard
-        key={`${card?.id}-${isReversed}`}
-        card={card}
-        isFlipped={isFlipped}
-        isReversed={isReversed}
-        mastery={mastery}
-        onFlip={flashcards.flip}
-      />
-      <InfoPanel
-        key={`details-${card?.id}`}
-        title="Catatan tata bahasa"
-        html={card && getCardDetailsHtml(card)}
-        hidden={!isFlipped}
-      />
-      <div className="nav-row deck-navigation">
-        <button type="button" aria-label="Sebelumnya" onClick={flashcards.previous}>
-          ‹
-        </button>
-        <span className="position">
-          {flashcards.position}/{flashcards.deckSize}
-        </span>
-        <button type="button" aria-label="Berikutnya" onClick={flashcards.next}>
-          ›
-        </button>
-      </div>
-      <div className="nav-row mastery-actions">
-        <button type="button" className="negative" onClick={() => flashcards.mark(false)}>
-          Belum hafal
-        </button>
-        <button type="button" className="positive" onClick={() => flashcards.mark(true)}>
-          Sudah hafal
-        </button>
-      </div>
-      <AiActions requests={aiRequests} />
-      <div className="footnote">
-        Sudah hafal ({getTopic(topicId).name}): {knownCount} / {topicCards.length}
+
+      <div className="flashcard-tools">
+        <MasteryFilter selected={mastery} onSelect={flashcards.selectMastery} />
+        <div className="footnote">
+          Sudah hafal ({getTopic(topicId).name}): {knownCount} / {topicCards.length}
+        </div>
+        <InfoPanel
+          key={`lesson-${categoryId}-${mastery}`}
+          title="Materi: rumus dan penjelasan"
+          html={getLessonHtml(categoryId)}
+        />
+        <AiActions requests={aiRequests} />
       </div>
     </section>
   );

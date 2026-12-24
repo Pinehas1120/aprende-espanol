@@ -1,14 +1,27 @@
+import { useEffect, useRef } from "react";
 import { useQuiz } from "../hooks/useQuiz.js";
 import { QuizQuestion } from "./QuizQuestion.jsx";
 import { QuizResult } from "./QuizResult.jsx";
 import { QuizSetup } from "./QuizSetup.jsx";
 
-export function Quiz({ topicId, knownCards, onOpenFlashcards }) {
-  const quiz = useQuiz({ onAnswer: knownCards.setKnown });
+export function Quiz({ topicId, initialCards, isKnown, onAnswer, onOpenFlashcards }) {
+  const quiz = useQuiz({ initialCards, onAnswer });
+  const sectionRef = useRef(null);
+  const step = `${quiz.phase}-${quiz.questionNumber}`;
+  const previousStep = useRef(step);
+
+  // Soal berikutnya dan hasil kuis selalu terlihat dari atas, juga setelah pengguna menggulir ke bawah
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    const section = sectionRef.current;
+    section.focus({ preventScroll: true });
+    if (section.getBoundingClientRect().top < 0) section.scrollIntoView();
+  }, [step]);
 
   return (
-    <section className="quiz">
-      {quiz.phase === "setup" && <QuizSetup topicId={topicId} isKnown={knownCards.isKnown} onStart={quiz.start} />}
+    <section className="quiz" ref={sectionRef} tabIndex={-1}>
+      {quiz.phase === "setup" && <QuizSetup topicId={topicId} isKnown={isKnown} onStart={quiz.start} />}
       {quiz.phase === "question" && <QuizQuestion key={quiz.question.card.id} quiz={quiz} />}
       {quiz.phase === "result" && <QuizResult quiz={quiz} onOpenFlashcards={onOpenFlashcards} />}
     </section>

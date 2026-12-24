@@ -1,4 +1,4 @@
-import { classNames } from "../../../utils/classNames.js";
+import { SegmentedControl } from "../../../components/SegmentedControl.jsx";
 
 const OPTIONS = [
   { value: "all", label: "Semua" },
@@ -8,18 +8,9 @@ const OPTIONS = [
 
 export function MasteryFilter({ selected, onSelect }) {
   return (
-    <div className="button-row mastery-filter">
-      <span className="filter-label">Status:</span>
-      {OPTIONS.map(({ value, label }) => (
-        <button
-          key={value}
-          type="button"
-          className={classNames(value === selected && "active")}
-          onClick={() => onSelect(value)}
-        >
-          {label}
-        </button>
-      ))}
+    <div className="mastery-filter">
+      <span className="field-label">Tampilkan kartu</span>
+      <SegmentedControl label="Tampilkan kartu" options={OPTIONS} selected={selected} onSelect={onSelect} />
     </div>
   );
 }

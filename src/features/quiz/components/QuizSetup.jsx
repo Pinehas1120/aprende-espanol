@@ -1,25 +1,36 @@
-import { OptionButton } from "../../../components/OptionButton.jsx";
-import { getCardsByCategory, getCardsByTopic, getTopic } from "../../vocabulary/index.js";
+import { getCardsByCategory, getCardsByTopic, getChapters, getTopic } from "../../vocabulary/index.js";
+
+function ChoiceGroup({ title, choices, onStart }) {
+  return (
+    <>
+      <h3>{title}</h3>
+      <div className="choice-grid">
+        {choices.map(({ label, cards }) => (
+          <button key={label} type="button" className="choice" disabled={!cards.length} onClick={() => onStart(cards)}>
+            <span>{label}</span>
+            <small>{cards.length} soal</small>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export function QuizSetup({ topicId, isKnown, onStart }) {
-  const topic = getTopic(topicId);
   const topicCards = getCardsByTopic(topicId);
-  const choices = [
+  const byStatus = [
     { label: "Semua", cards: topicCards },
     { label: "Hanya yang belum hafal", cards: topicCards.filter((card) => !isKnown(card.id)) },
     { label: "Hanya yang sudah hafal", cards: topicCards.filter((card) => isKnown(card.id)) },
-    ...topic.categories.slice(1).map(({ id, label }) => ({ label, cards: getCardsByCategory(id) })),
   ];
+  const byChapter = getChapters(topicId).map(({ id, label }) => ({ label, cards: getCardsByCategory(id) }));
 
   return (
-    <>
-      <h2>Kuis {topic.name}</h2>
-      {choices.map(({ label, cards }) => (
-        <OptionButton key={label} disabled={!cards.length} onClick={() => onStart(cards)}>
-          {label} ({cards.length})
-        </OptionButton>
-      ))}
-      <div className="footnote">Hasil kuis memperbarui status hafal: benar → sudah hafal, salah → belum hafal.</div>
-    </>
+    <div className="quiz-setup">
+      <h2>Kuis {getTopic(topicId).name}</h2>
+      <ChoiceGroup title="Seluruh topik" choices={byStatus} onStart={onStart} />
+      <ChoiceGroup title="Per bab" choices={byChapter} onStart={onStart} />
+      <p className="hint">Hasil kuis memperbarui status hafal: benar → sudah hafal, salah → belum hafal.</p>
+    </div>
   );
 }

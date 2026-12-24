@@ -12,6 +12,9 @@ Aplikasi React + Vite untuk satu pelajar bahasa Spanyol tingkat A1. Bahasa ibuny
 - Jangan memperlihatkan jawaban sebelum dipilih. Selalu 4 pilihan berbeda dengan tepat satu yang benar.
 - `InfoPanel` menampilkan HTML mentah. Isi hanya dengan data aplikasi, jangan teks dari pengguna atau AI.
 - Jangan menyatakan progres tersimpan permanen sebelum penyimpanannya dibuat dan diuji dengan memuat ulang halaman.
+- Warna dan ukuran hanya dari `src/styles/tokens.css`. Aplikasi ini hanya punya mode terang.
+- Benar dan salah tidak boleh dibedakan dengan warna saja; selalu sertakan ikon atau teks.
+- Beranda dan Progres hanya menampilkan angka yang benar-benar dihitung aplikasi.
 - Repositori ini publik: jangan menyimpan data pribadi, kata sandi, atau kunci API.
 - Push ke `main` langsung mengubah situs. Minta persetujuan dulu.
 
