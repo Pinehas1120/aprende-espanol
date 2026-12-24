@@ -4,8 +4,8 @@ import { QuizQuestion } from "./QuizQuestion.jsx";
 import { QuizResult } from "./QuizResult.jsx";
 import { QuizSetup } from "./QuizSetup.jsx";
 
-export function Quiz({ topicId, initialCards, isKnown, onAnswer, onOpenFlashcards }) {
-  const quiz = useQuiz({ initialCards, onAnswer });
+export function Quiz({ topicId, initialCards, isKnown, onAnswer, onFinish, onOpenFlashcards }) {
+  const quiz = useQuiz({ initialCards, onAnswer, onFinish });
   const sectionRef = useRef(null);
   const step = `${quiz.phase}-${quiz.questionNumber}`;
   const previousStep = useRef(step);

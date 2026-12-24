@@ -1,20 +1,18 @@
 import { useState } from "react";
 import { useFlashcards } from "../features/flashcards/index.js";
-import { useQuizStats } from "../features/progress/index.js";
+import { useSavedProgress } from "../features/progress/index.js";
 import { TOPICS } from "../features/vocabulary/index.js";
 import { useHashView } from "./useHashView.js";
-import { useKnownCards } from "./useKnownCards.js";
 
-/** Keadaan yang dipakai bersama semua halaman: halaman aktif, topik, status hafal, tumpukan kartu, dan hasil kuis. */
+/** Keadaan yang dipakai bersama semua halaman: halaman aktif, topik, tumpukan kartu, dan progres. */
 export function useLearningSession(viewIds) {
   const [topicId, setTopicId] = useState(TOPICS[0].id);
   // Naik setiap kali topik ditekan, supaya kuis dan percakapan mulai dari awal
   const [topicVisit, setTopicVisit] = useState(0);
   // Kartu untuk kuis yang langsung dimulai dari halaman lain, atau null untuk memilih materi dulu
   const [quizCards, setQuizCards] = useState(null);
-  const knownCards = useKnownCards();
-  const quizStats = useQuizStats();
-  const flashcards = useFlashcards({ initialTopicId: topicId, knownCards });
+  const progress = useSavedProgress();
+  const flashcards = useFlashcards({ initialTopicId: topicId, knownCards: progress });
   const view = useHashView(viewIds, {
     // Status hafal bisa berubah lewat kuis, jadi tumpukan kartu disusun ulang
     onEnter: (viewId) => viewId === "flashcard" && flashcards.rebuild(),
@@ -35,8 +33,11 @@ export function useLearningSession(viewIds) {
     topicId,
     quizCards,
     flashcards,
-    isKnown: knownCards.isKnown,
-    quizStats,
+    isKnown: progress.isKnown,
+    record: progress.record,
+    isSaved: progress.isSaved,
+    recordAnswer: progress.recordAnswer,
+    recordQuiz: progress.recordQuiz,
     openTopic,
     openView: (viewId) => {
       setQuizCards(null);
@@ -55,10 +56,6 @@ export function useLearningSession(viewIds) {
       openTopic(cards[0].topicId);
       setQuizCards(cards);
       view.navigate("kuis");
-    },
-    recordAnswer: (cardId, isCorrect) => {
-      knownCards.setKnown(cardId, isCorrect);
-      quizStats.record(cardId, isCorrect);
     },
   };
 }

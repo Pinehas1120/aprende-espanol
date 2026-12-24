@@ -1,7 +1,7 @@
 import { Icon } from "../components/Icon.jsx";
 import { ProgressBar } from "../components/ProgressBar.jsx";
 import { ProgressRing } from "../components/ProgressRing.jsx";
-import { getNextChapter, getProgress } from "../features/progress/index.js";
+import { getAccuracy, getNextChapter, getProgress } from "../features/progress/index.js";
 import { CARDS, getCardsByCategory, getCardsByTopic, TOPICS } from "../features/vocabulary/index.js";
 import { getSpanishGreeting } from "../utils/greeting.js";
 
@@ -70,9 +70,10 @@ function TopicCard({ topic, isKnown, onOpen }) {
 }
 
 export function DashboardPage({ session }) {
-  const { isKnown, quizStats } = session;
+  const { isKnown, record } = session;
   const overall = getProgress(CARDS, isKnown);
-  const hasStarted = overall.known > 0 || quizStats.answered > 0;
+  const { answered, accuracy } = getAccuracy(Object.values(record.days));
+  const hasStarted = overall.known > 0 || answered > 0;
 
   return (
     <div className="dashboard">
@@ -86,7 +87,7 @@ export function DashboardPage({ session }) {
             <strong>{overall.known}</strong>
             <span>dari {overall.total} kartu hafal</span>
           </ProgressRing>
-          {quizStats.answered > 0 && <p>Akurasi kuis sesi ini: {quizStats.accuracy}%</p>}
+          {answered > 0 && <p>Akurasi kuis: {accuracy}%</p>}
         </div>
       </section>
 

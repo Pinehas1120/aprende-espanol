@@ -13,6 +13,7 @@ export function QuizPage({ session }) {
         initialCards={session.quizCards}
         isKnown={session.isKnown}
         onAnswer={session.recordAnswer}
+        onFinish={session.recordQuiz}
         onOpenFlashcards={() => session.openView("flashcard")}
       />
     </>

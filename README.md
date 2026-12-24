@@ -12,7 +12,7 @@ Aplikasi flashcard dan kuis bahasa Spanyol (Spanyol Eropa) untuk penutur bahasa 
 
 Halamannya: Beranda, Materi, Flashcard, Kuis, Conversación, dan Progres. Tampilannya hanya mode terang dan menyesuaikan diri dari ponsel 320px sampai layar 1920px.
 
-Status "sudah hafal" dan hasil kuis belum disimpan permanen dan hilang saat halaman dimuat ulang.
+Status "sudah hafal", jawaban kuis, dan riwayat belajar disimpan otomatis di browser (`localStorage`). Tidak ada data yang dikirim ke server, jadi progres tidak berpindah antarperangkat dan ikut hilang bila data browser dihapus.
 
 ## Instalasi
 
@@ -27,7 +27,7 @@ npm install
 | Perintah          | Kegunaan                                                     |
 | ----------------- | ------------------------------------------------------------ |
 | `npm run dev`     | Menjalankan aplikasi di komputer sendiri selama pengembangan |
-| `npm test`        | Memeriksa jumlah kartu, kelengkapan data, dan pilihan kuis   |
+| `npm test`        | Memeriksa jumlah kartu, kelengkapan data, pilihan kuis, progres |
 | `npm run build`   | Membuat hasil siap pasang di folder `dist/`                  |
 | `npm run preview` | Melihat hasil build sebelum dipasang                         |
 
@@ -54,16 +54,16 @@ src/
     vocabulary/         database kartu, konjugasi, materi (data/ berisi kosakatanya)
     flashcards/         tumpukan kartu, filter, status hafal
     quiz/               alur kuis, pembuatan soal dan pengecoh
-    progress/           hitungan kartu hafal, hasil kuis, ubin progres
+    progress/           progres tersimpan, akurasi, riwayat, bab lemah, ubin progres
     ai-tutor/           tombol dan prompt penjelasan AI
     conversation/       situasi dan prompt percakapan
   hooks/                hook React bersama; useLearningSession memegang keadaan semua halaman
   pages/                satu berkas untuk tiap halaman, didaftarkan di App.jsx
-  services/             tautan ke Claude
+  services/             tautan ke Claude dan penyimpanan progres di browser
   styles/               token desain, font, gaya dasar, komponen, tata letak, halaman, fitur
   utils/                fungsi bantu murni
   main.jsx, App.jsx     titik masuk dan komponen utama
-tests/                  uji data kartu dan soal kuis
+tests/                  uji data kartu, soal kuis, dan catatan progres
 ```
 
 ## Design system

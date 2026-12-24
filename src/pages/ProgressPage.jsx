@@ -1,8 +1,14 @@
 import { PageHeader } from "../components/PageHeader.jsx";
-import { ChapterMosaic, getProgress } from "../features/progress/index.js";
-import { CARDS, getCard, getCardsByTopic, getChapters, TOPICS } from "../features/vocabulary/index.js";
-
-const MAX_WEAK_CARDS = 12;
+import {
+  ChapterMosaic,
+  getAccuracy,
+  getProgress,
+  QuizHistory,
+  StudyDays,
+  WeakCards,
+  WeakChapters,
+} from "../features/progress/index.js";
+import { CARDS, getCardsByTopic, getChapters, TOPICS } from "../features/vocabulary/index.js";
 
 function Stat({ value, label }) {
   return (
@@ -13,36 +19,28 @@ function Stat({ value, label }) {
   );
 }
 
-function WeakCards({ cards, onPractice }) {
-  if (!cards.length) return null;
-  const hiddenCount = cards.length - MAX_WEAK_CARDS;
+function SaveStatus({ isSaved }) {
+  if (isSaved) {
+    return (
+      <p className="hint save-status">
+        Progres tersimpan otomatis di browser ini. Laptop dan ponsel punya catatan sendiri-sendiri, dan menghapus data
+        browser juga menghapus progresnya.
+      </p>
+    );
+  }
   return (
-    <section className="panel">
-      <div className="section-heading">
-        <h2>Perlu diulang</h2>
-        <button type="button" className="button primary" onClick={onPractice}>
-          Kuis kartu ini ({cards.length})
-        </button>
-      </div>
-      <p className="hint">Kartu yang jawaban kuis terakhirnya salah.</p>
-      <ul className="weak-list">
-        {cards.slice(0, MAX_WEAK_CARDS).map((card) => (
-          <li key={card.id}>
-            <strong lang="es">{card.spanish}</strong>
-            <span>{card.indonesian}</span>
-          </li>
-        ))}
-      </ul>
-      {hiddenCount > 0 && <p className="hint">dan {hiddenCount} kartu lain</p>}
-    </section>
+    <p className="notice" role="alert">
+      Browser ini menolak penyimpanan, jadi progres hilang saat halaman ditutup. Izinkan penyimpanan data situs atau
+      pakai browser lain.
+    </p>
   );
 }
 
 export function ProgressPage({ session }) {
-  const { isKnown, quizStats } = session;
+  const { isKnown, record, isSaved } = session;
   const overall = getProgress(CARDS, isKnown);
+  const { answered, accuracy } = getAccuracy(Object.values(record.days));
   const topics = TOPICS.map((topic) => ({ topic, progress: getProgress(getCardsByTopic(topic.id), isKnown) }));
-  const weakCards = quizStats.wrongIds.map(getCard);
 
   return (
     <>
@@ -50,13 +48,18 @@ export function ProgressPage({ session }) {
         title="Progres"
         description="Satu ubin untuk setiap kartu. Ubin terisi saat kartunya kamu tandai hafal atau kamu jawab benar di kuis."
       />
-      <p className="notice">Progres belum disimpan. Semuanya kembali ke nol saat halaman dimuat ulang.</p>
+      <SaveStatus isSaved={isSaved} />
       <dl className="stat-grid">
         <Stat label="Kartu hafal" value={`${overall.known} / ${overall.total}`} />
-        <Stat label="Akurasi kuis sesi ini" value={quizStats.accuracy === null ? "–" : `${quizStats.accuracy}%`} />
-        <Stat label="Soal dijawab sesi ini" value={quizStats.answered} />
+        <Stat label="Akurasi kuis" value={accuracy === null ? "–" : `${accuracy}%`} />
+        <Stat label="Soal dijawab" value={answered} />
       </dl>
-      <WeakCards cards={weakCards} onPractice={() => session.startQuiz(weakCards)} />
+      <div className="progress-panels">
+        <WeakCards record={record} onPractice={session.startQuiz} />
+        <WeakChapters record={record} onStudy={session.studyCategory} />
+        <StudyDays record={record} />
+        <QuizHistory record={record} />
+      </div>
       <div className="mosaic-grid">
         {topics.map(({ topic, progress }) => (
           <section key={topic.id} className="panel">

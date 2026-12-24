@@ -23,11 +23,21 @@ function quizReducer(state, action) {
 
 const createStartedState = (cards) => ({ ...SETUP, phase: "question", cards, questions: createQuestions(cards) });
 
+function summarize({ cards, results }) {
+  const [{ topicId }] = cards;
+  return {
+    topicId: cards.every((card) => card.topicId === topicId) ? topicId : null,
+    correct: results.filter((result) => result.isCorrect).length,
+    total: results.length,
+  };
+}
+
 /**
  * Alur kuis: pilih materi, jawab soal, lihat hasil. `onAnswer(cardId, isCorrect)` memperbarui status hafal.
+ * `onFinish({ topicId, correct, total })` dipanggil saat soal terakhir selesai; topicId null bila topiknya campuran.
  * Dengan `initialCards`, kuis langsung mulai tanpa memilih materi.
  */
-export function useQuiz({ initialCards, onAnswer }) {
+export function useQuiz({ initialCards, onAnswer, onFinish }) {
   const [state, dispatch] = useReducer(quizReducer, initialCards, (cards) =>
     cards?.length ? createStartedState(cards) : SETUP,
   );
@@ -40,6 +50,11 @@ export function useQuiz({ initialCards, onAnswer }) {
     onAnswer(question.card.id, option.isCorrect);
   };
 
+  const next = () => {
+    if (state.index + 1 === state.questions.length) onFinish(summarize(state));
+    dispatch({ type: "advanced" });
+  };
+
   return {
     phase: state.phase,
     question,
@@ -49,7 +64,7 @@ export function useQuiz({ initialCards, onAnswer }) {
     currentResult: state.results[state.index] ?? null,
     start,
     answer,
-    next: () => dispatch({ type: "advanced" }),
+    next,
     restart: () => start(state.cards),
     retryWrong: () => start(state.results.filter((result) => !result.isCorrect).map((result) => result.card)),
     close: () => dispatch({ type: "closed" }),
