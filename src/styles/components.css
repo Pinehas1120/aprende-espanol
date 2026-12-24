@@ -1,0 +1,160 @@
+/* Baris tombol dan navigasi */
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.nav-row {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-row button {
+  flex: 1;
+  padding: 12px;
+}
+.position {
+  color: var(--muted);
+  font-size: 14px;
+  min-width: 70px;
+  text-align: center;
+}
+.footnote {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+/* TopicSelector */
+.topic-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.topic-selector button {
+  border-radius: 16px;
+  padding: 14px 8px;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+.topic-selector small {
+  display: block;
+  font-weight: normal;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 3px;
+}
+
+/* ModeTabs */
+.mode-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.mode-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 10px 4px;
+  border-bottom: 3px solid transparent;
+  font-size: 15px;
+}
+.mode-tabs button.active {
+  background: none;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: bold;
+}
+
+/* CardImage dan teks utama kartu */
+.card-image {
+  font-size: 64px;
+  line-height: 1;
+}
+.card-image.number {
+  font-family: Georgia, serif;
+}
+.word {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin-top: 14px;
+  line-height: 1.25;
+}
+
+/* OptionButton, juga dipakai tautan percakapan */
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 8px 0;
+  padding: 14px;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--card);
+  text-decoration: none;
+}
+.option small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.option.correct {
+  border-color: var(--correct);
+  color: var(--correct);
+}
+.option.wrong {
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+.option.correct:disabled,
+.option.wrong:disabled {
+  opacity: 1;
+}
+
+/* InfoPanel */
+.info-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.info-panel summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: bold;
+}
+.info-panel table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.info-panel .table-scroll {
+  overflow-x: auto;
+}
+.info-panel th,
+.info-panel td {
+  text-align: left;
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.info-panel td:first-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+.info-panel td b {
+  color: var(--accent);
+}

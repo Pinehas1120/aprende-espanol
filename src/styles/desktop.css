@@ -1,0 +1,133 @@
+/* Tampilan laptop: topik di kolom kiri, isi di kolom kanan */
+@media (min-width: 1000px) {
+  main {
+    max-width: 1120px;
+    padding: 20px 32px 40px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+    align-items: start;
+  }
+  h1 {
+    margin: 0 0 18px;
+    white-space: nowrap;
+    grid-area: 1 / 1 / 2 / 2;
+  }
+  .subtitle {
+    font-size: 15px;
+    margin: 9px 0 0;
+    grid-area: 1 / 2 / 2 / 3;
+  }
+  .topic-selector {
+    grid-area: 2 / 1 / 4 / 2;
+    grid-template-columns: 1fr;
+    position: sticky;
+    top: 24px;
+    margin: 0;
+  }
+  .topic-selector button {
+    text-align: left;
+    padding: 14px 18px;
+  }
+  .mode-tabs {
+    grid-area: 2 / 2 / 3 / 3;
+  }
+  .flashcards,
+  .quiz,
+  .conversation {
+    grid-area: 3 / 2 / 4 / 3;
+    min-width: 0;
+  }
+  button:not(:disabled):hover {
+    border-color: var(--accent);
+  }
+  .mode-tabs button:hover {
+    color: var(--accent);
+  }
+
+  .flashcards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .flashcards > * {
+    grid-column: 1 / -1;
+  }
+  .category-filter {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .flashcards > .deck-actions {
+    grid-column: 1;
+  }
+  .flashcards > .mastery-filter {
+    grid-column: 2;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  .mastery-filter button {
+    padding: 8px 11px;
+    white-space: nowrap;
+  }
+  .flashcard {
+    margin: 0 0 12px;
+  }
+  .flashcard-inner {
+    height: clamp(220px, calc(100vh - 440px), 380px);
+  }
+  .word {
+    font-size: 34px;
+  }
+  .flip-hint {
+    font-size: 13px;
+  }
+  .flip-hint::after {
+    content: " atau tekan Spasi. Pindah kartu dengan tombol ← →";
+  }
+  .flashcards > .nav-row {
+    margin: 0 0 12px;
+  }
+  .flashcards > .deck-navigation {
+    grid-column: 1;
+  }
+  .flashcards > .mastery-actions {
+    grid-column: 2;
+  }
+  .footnote {
+    margin-top: 4px;
+  }
+  .flashcards > .footnote {
+    margin-bottom: 12px;
+  }
+  .info-panel {
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+
+  .quiz {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+  .quiz > * {
+    grid-column: 1 / -1;
+  }
+  .quiz > .option {
+    grid-column: auto;
+  }
+  .quiz > .nav-row button {
+    flex: 0 0 auto;
+    padding: 10px 22px;
+  }
+  .review-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .review-list li {
+    margin: 0;
+  }
+}

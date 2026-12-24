@@ -1,0 +1,27 @@
+:root {
+  --bg: #f6f3ee;
+  --card: #fffdf9;
+  --ink: #1d2433;
+  --muted: #6b7384;
+  --line: #d9d3c7;
+  --accent: #1f5f8b;
+  --correct: #2e7d4f;
+  --wrong: #b5472f;
+  --font-body: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181f;
+    --card: #1e242e;
+    --ink: #eef0f4;
+    --muted: #9aa3b4;
+    --line: #323a48;
+    --accent: #6db3e0;
+    --correct: #6cc58d;
+    --wrong: #e5826b;
+    color-scheme: dark;
+  }
+}
