@@ -44,6 +44,9 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
   }
+  .topic-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .topic-card .symbol-tile {
     width: 48px;
     height: 48px;
@@ -170,6 +173,18 @@
   .question:not(.image-only) .card-image {
     font-size: 2.75rem;
   }
+  /* Saat mengetik, soalnya lebih pendek supaya tombol Periksa muat di atas papan ketik */
+  .quiz-question:has(.typed-answer) .question {
+    min-height: 0;
+    padding: var(--space-2) var(--space-3);
+    gap: 0;
+  }
+  .quiz-question:has(.typed-answer) .card-image {
+    font-size: 2.25rem;
+  }
+  .typed-answer {
+    gap: var(--space-2);
+  }
   .options {
     gap: var(--space-2);
   }
@@ -191,8 +206,20 @@
     animation: panel-in 200ms ease-out;
   }
   .answer-panel .feedback {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     padding: var(--space-2) var(--space-3);
     line-height: 1.45;
+  }
+  .answer-panel .feedback > * {
+    grid-column: 1 / -1;
+  }
+  .answer-panel .feedback > strong + p {
+    grid-column: 1;
+  }
+  .answer-panel .feedback > strong + p + .speak-buttons {
+    grid-column: 2;
   }
   .answer-panel .ai-actions .hint {
     display: none;
@@ -242,7 +269,7 @@
 /* Ponsel kecil atau layar pendek */
 @media (max-width: 767px) and (max-height: 600px) {
   .flashcard-face {
-    padding-block: var(--space-6);
+    padding-block: var(--space-8) var(--space-2);
     gap: var(--space-2);
   }
   .flashcard .card-image {
