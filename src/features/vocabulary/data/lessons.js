@@ -20,6 +20,15 @@ const SER_ESTAR_RULE =
   ESTAR_RULE +
   "<br>Tidak selalu soal “permanen atau sementara”: Madrid <b>está</b> en España, padahal letaknya tetap.<br><b>Hay</b> = “ada” untuk sesuatu yang baru disebut: Hay un bar aquí. Bandingkan: El bar está aquí.";
 
+const phraseTable = (rows) =>
+  '<div class="table-scroll"><table><tr><th>Pola</th><th>Arti</th></tr>' +
+  rows.map(([spanish, meaning]) => `<tr><td>${spanish}</td><td>${meaning}</td></tr>`).join("") +
+  "</table></div>";
+const dialogue = (lines) =>
+  "<b>Contoh percakapan:</b><br>" + lines.map(([speaker, line]) => `<b>${speaker}:</b> ${line}`).join("<br>");
+const USTED_NOTE =
+  "Kepada orang yang tidak dikenal, <b>usted</b> selalu aman: ¿Puede…? Di Spanyol orang sering langsung memakai <b>tú</b>: ¿Puedes…?";
+
 // Kunci: id kategori
 export const LESSONS = {
   "verbs-all": REGULAR_RULE,
@@ -73,4 +82,56 @@ export const LESSONS = {
       .map((r) => "<tr><td>" + r.join("</td><td>") + "</td></tr>")
       .join("") +
     "</table></div>Estar malo = sakit terutama dipakai di Spanyol.",
+  "travel-all":
+    "Empat pola ini cukup untuk banyak situasi. Ganti saja bagian yang tidak tebal:" +
+    phraseTable([
+      ["<b>Quería</b> un billete.", "Saya ingin … (sopan)"],
+      ["<b>¿Puedo</b> pagar?", "Bolehkah saya …? (+ infinitif)"],
+      ["<b>¿Hay</b> un bar por aquí?", "Apakah ada …?"],
+      ["<b>¿Dónde está</b> el hotel?", "Di mana …?"],
+    ]) +
+    USTED_NOTE,
+  restaurant:
+    "Untuk memesan, pakai <b>quería</b> atau <b>para mí</b>. Pelayan biasanya bertanya per hidangan: ¿De primero? ¿De segundo? ¿Para beber? ¿De postre?<br>" +
+    dialogue([
+      ["Camarero", "Hola, ¿qué van a tomar?"],
+      ["Tú", "De primero, la ensalada. De segundo, el pollo."],
+      ["Camarero", "¿Para beber?"],
+      ["Tú", "Agua sin gas, por favor."],
+    ]) +
+    "<br><b>Jam makan:</b> di Spanyol makan siang biasanya sekitar pukul 14.00 dan makan malam sekitar pukul 21.00, jadi dapur banyak restoran tutup di antaranya.",
+  transport:
+    "Untuk tujuan tiket, pakai <b>para</b>: un billete para Sevilla. Untuk jam, pakai <b>a la</b> atau <b>a las</b>: a la una, a las nueve.<br>" +
+    dialogue([
+      ["Tú", "Quería un billete para Toledo, por favor."],
+      ["Taquillero", "¿De ida o de ida y vuelta?"],
+      ["Tú", "De ida y vuelta. ¿A qué hora sale el tren?"],
+      ["Taquillero", "A las diez y veinte."],
+    ]) +
+    "<br><b>Spanyol dan Amerika Latin:</b> naik bus di Spanyol = <i>coger el autobús</i>. Di banyak negara Amerika Latin <i>coger</i> kasar, jadi pakai <i>tomar</i>.",
+  hotel:
+    "Untuk melapor masalah, pakai <b>no funciona</b> (satu benda) atau <b>no funcionan</b> (lebih dari satu), dan <b>no hay</b> bila sesuatu tidak ada.<br>" +
+    dialogue([
+      ["Tú", "Buenas tardes. Tengo una reserva a nombre de Ana López."],
+      ["Recepcionista", "¿Me deja su pasaporte?"],
+      ["Tú", "Aquí tiene. ¿Está incluido el desayuno?"],
+      ["Recepcionista", "Sí, es de siete a diez."],
+    ]) +
+    "<br><b>Lantai:</b> planta baja = lantai dasar, primera planta = satu lantai di atasnya.",
+  directions:
+    "<b>Hay</b> untuk sesuatu yang belum tertentu: ¿Hay una farmacia por aquí? <b>Está</b> untuk tempat yang tertentu: ¿Dónde está la estación?<br>" +
+    "<b>de + el = del</b> dan <b>a + el = al</b>: al lado del hotel, voy al centro.<br>" +
+    phraseTable([
+      ["Siga / Sigue", "Terus (usted / tú)"],
+      ["Gire / Gira", "Belok (usted / tú)"],
+      ["Coja / Coge", "Ambil (usted / tú)"],
+      ["Cruce / Cruza", "Seberangi (usted / tú)"],
+    ]) +
+    dialogue([
+      ["Tú", "Perdone, ¿dónde está la estación?"],
+      ["Señora", "Siga todo recto y gire a la derecha."],
+      ["Tú", "¿Está lejos?"],
+      ["Señora", "No, está a cinco minutos a pie."],
+    ]) +
+    "<br>Hati-hati: <b>todo recto</b> = lurus, <b>a la derecha</b> = ke kanan.",
 };

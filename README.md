@@ -8,6 +8,7 @@ Aplikasi flashcard dan kuis bahasa Spanyol (Spanyol Eropa) untuk penutur bahasa 
 - **Números**: 83 kartu angka, dari 0 sampai jutaan
 - **Verbos**: 108 kartu kata kerja kala kini (-ar, -er, -ir, tak beraturan, refleksif)
 - **Ser y estar**: 46 kartu konjugasi dan pemakaian ser / estar
+- **De viaje**: 110 kartu perjalanan (restoran, transportasi, hotel, bertanya arah)
 - **Penjelasan AI** dan **Conversación**: membuka Claude di tab baru dengan pertanyaan yang sudah terisi
 
 Halamannya: Beranda, Materi, Flashcard, Kuis, Conversación, dan Progres. Tampilannya hanya mode terang dan menyesuaikan diri dari ponsel 320px sampai layar 1920px.
@@ -74,4 +75,5 @@ Semua warna, ukuran huruf, spasi, sudut, dan bayangan ada di `src/styles/tokens.
 
 1. Tambahkan kata di `src/features/vocabulary/data/`. Kartu otomatis muncul di flashcard dan kuis.
 2. Kata kerja tak beraturan harus didaftarkan di `src/features/vocabulary/conjugation.js`.
-3. Naikkan `EXPECTED_CARDS` di `tests/cards.test.js` dan jumlah kartu di README ini, lalu jalankan `npm test`.
+3. Kartu di `data/travel.js` dikelompokkan menurut jenis (kata, kalimat, pertanyaan). Isi `similarTo` bila artinya terlalu dekat dengan kartu lain.
+4. Naikkan `EXPECTED_CARDS` di `tests/cards.test.js` dan jumlah kartu di README ini, lalu jalankan `npm test`.
