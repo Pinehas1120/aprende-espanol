@@ -2,6 +2,7 @@ import { Icon } from "../../../components/Icon.jsx";
 import { InfoPanel } from "../../../components/InfoPanel.jsx";
 import { ProgressBar } from "../../../components/ProgressBar.jsx";
 import { useKeyboardShortcuts } from "../../../hooks/useKeyboardShortcuts.js";
+import { useSwipe } from "../../../hooks/useSwipe.js";
 import { AiActions, createCardRequest, createLessonRequest } from "../../ai-tutor/index.js";
 import { SpeakButtons, SpeechNotice } from "../../pronunciation/index.js";
 import { getCardDetailsHtml, getCardsByTopic, getLessonHtml, getTopic } from "../../vocabulary/index.js";
@@ -18,6 +19,8 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
   const aiRequests = [card && isFlipped && createCardRequest(card), createLessonRequest(topicId, categoryId)].filter(
     Boolean,
   );
+
+  const swipeRef = useSwipe({ onSwipeLeft: flashcards.next, onSwipeRight: flashcards.previous });
 
   useKeyboardShortcuts({
     ArrowRight: flashcards.next,
@@ -44,7 +47,7 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
             Acak
           </button>
         </div>
-        <div className="flashcard-with-audio">
+        <div ref={swipeRef} className="flashcard-with-audio flashcard-swipe">
           <Flashcard
             card={card}
             isFlipped={isFlipped}

@@ -16,7 +16,7 @@
   justify-content: space-between;
 }
 .flashcard {
-  height: clamp(240px, calc(100svh - 510px), 400px);
+  height: 400px;
   border-radius: 18px;
   perspective: 1400px;
   cursor: pointer;
@@ -156,6 +156,10 @@
 }
 
 /* ===== Kuis ===== */
+.answer-panel {
+  display: grid;
+  gap: var(--space-4);
+}
 .quiz:focus {
   outline: none;
   box-shadow: none;
@@ -355,7 +359,7 @@
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
 }
-.quiz-question > [role="status"]:empty {
+.answer-panel:not(:has(.feedback)) {
   display: none;
 }
 .next-question {

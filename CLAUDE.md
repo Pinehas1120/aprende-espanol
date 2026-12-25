@@ -15,6 +15,7 @@ Aplikasi React + Vite untuk satu pelajar bahasa Spanyol tingkat A1. Bahasa ibuny
 - Progres pengguna tersimpan di browser lewat `src/services/progressStorage.js`. Jangan mengubah kunci penyimpanan, bentuk datanya (`progressRecord.js`), id kategori, atau teks Spanyol sebuah kartu tanpa memindahkan data lama, karena id kartu dibentuk dari keduanya. Uji dengan memuat ulang halaman.
 - Jadwal ulangan (`reviewSchedule.js`) dihitung dari `reviews`. Berkas cadangan memakai bentuk data yang sama, jadi cadangan lama harus tetap bisa dipulihkan.
 - Warna dan ukuran hanya dari `src/styles/tokens.css`. Aplikasi ini hanya punya mode terang.
+- Aturan khusus ponsel ada di `src/styles/mobile.css`. Di layar 390×664 (bilah browser terlihat), semua tombol flashcard dan tombol Lanjut di kuis harus terlihat tanpa menggulir.
 - Benar dan salah tidak boleh dibedakan dengan warna saja; selalu sertakan ikon atau teks.
 - Beranda dan Progres hanya menampilkan angka yang benar-benar dihitung aplikasi.
 - Repositori ini publik: jangan menyimpan data pribadi, kata sandi, atau kunci API.

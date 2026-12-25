@@ -53,7 +53,7 @@ Pengaturan sekali saja, **sebelum** kode ini masuk ke `main`: di GitHub, buka **
 ## Struktur
 
 ```
-public/                 favicon dan robots.txt
+public/                 favicon, ikon dan manifest untuk layar utama ponsel, robots.txt
 src/
   assets/               font (Inter, Plus Jakarta Sans; lisensi OFL) dan pola azulejo
   components/           elemen UI yang dipakai ulang, termasuk kerangka navigasi (AppShell)
@@ -76,7 +76,7 @@ tests/                  uji data kartu, soal kuis, catatan progres, dan pemiliha
 
 ## Design system
 
-Semua warna, ukuran huruf, spasi, sudut, dan bayangan ada di `src/styles/tokens.css`. Berkas CSS lain memakai `var(--…)`, bukan nilai warna langsung. Titik henti: 768px (kolom ikon), 1024px (sidebar), 1280px (sidebar lebar).
+Semua warna, ukuran huruf, spasi, sudut, dan bayangan ada di `src/styles/tokens.css`. Berkas CSS lain memakai `var(--…)`, bukan nilai warna langsung. Aturan khusus ponsel ada di `src/styles/mobile.css`. Titik henti: 768px (kolom ikon), 1024px (sidebar), 1280px (sidebar lebar).
 
 ## Menambah kartu
 

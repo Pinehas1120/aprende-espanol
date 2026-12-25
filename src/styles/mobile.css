@@ -1,0 +1,306 @@
+/*
+ * Khusus ponsel (di bawah 768px). Dimuat terakhir, jadi aturan di sini menang atas komponen dan halaman.
+ * Tinggi layar memakai svh: ukuran saat bilah alamat browser terlihat, supaya tombol tidak tertutup.
+ */
+@media (max-width: 767px) {
+  main {
+    padding-top: var(--space-2);
+  }
+  .app-bar {
+    padding-block: calc(var(--space-1) + env(safe-area-inset-top, 0px)) var(--space-1);
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  /* Tetap dibacakan pembaca layar */
+  .page-header.compact {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Deretan yang digeser sampai ke tepi layar, supaya jelas masih ada lanjutannya */
+  .topic-selector,
+  .chip-row {
+    margin-inline: calc(-1 * var(--space-4));
+    padding-inline: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+  }
+  .topic-selector {
+    margin-bottom: var(--space-2);
+  }
+
+  /* ===== Beranda ===== */
+  .dashboard {
+    gap: var(--space-5);
+  }
+  .topic-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .topic-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .topic-card .symbol-tile {
+    width: 48px;
+    height: 48px;
+  }
+  .topic-card-text > span {
+    display: none; /* keterangan yang sama ada di halaman Materi */
+  }
+  .practice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .practice-card {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1);
+    text-align: center;
+  }
+  .practice-card strong {
+    font-size: var(--text-sm);
+  }
+  .practice-card span span {
+    display: none;
+  }
+
+  /* ===== Materi ===== */
+  .chapter-list {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-3);
+  }
+  .chapter .button-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chapter .button {
+    padding-inline: var(--space-1);
+  }
+
+  /* ===== Flashcard: kartu dan semua tombolnya muat dalam satu layar ===== */
+  .flashcards,
+  .flashcard-stage {
+    gap: var(--space-2);
+  }
+  .flashcard-stage {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr) 48px;
+  }
+  .flashcard-stage > * {
+    grid-column: 1 / -1;
+  }
+  .flashcard {
+    height: clamp(160px, calc(100svh - 392px), 460px);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .flashcard-swipe {
+    touch-action: pan-y;
+  }
+  .flashcard-stage > .deck-navigation,
+  .flashcard-stage > .mastery-actions {
+    display: contents;
+  }
+  .deck-position {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .deck-position .progress-bar {
+    flex: 1;
+  }
+  .deck-navigation .button,
+  .mastery-actions .button {
+    grid-row: 4;
+    min-height: 48px;
+  }
+  .deck-navigation .button {
+    width: 48px;
+    border-radius: var(--radius-md);
+  }
+  .deck-navigation .button:last-child {
+    grid-column: 4;
+  }
+  .mastery-actions .button {
+    padding-inline: var(--space-1);
+    gap: var(--space-1);
+  }
+  .mastery-actions .negative {
+    grid-column: 2;
+  }
+  .mastery-actions .primary {
+    grid-column: 3;
+  }
+  .flashcard-tools {
+    margin-top: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  /* ===== Kuis: saat menjawab, layar hanya berisi soalnya ===== */
+  .app-shell:has(.quiz-question) {
+    --bottom-nav-height: 0px;
+  }
+  .app-shell:has(.quiz-question) :is(.app-bar, .app-nav, .page-header, .topic-selector) {
+    display: none;
+  }
+  .app-shell:has(.quiz-question) main {
+    padding-block: env(safe-area-inset-top, 0px) 0;
+  }
+  .quiz-question {
+    grid-template-rows: auto auto auto 1fr;
+    align-content: start;
+    gap: var(--space-3);
+    min-height: calc(100svh - env(safe-area-inset-top, 0px));
+    padding-top: var(--space-2);
+  }
+  .question {
+    min-height: clamp(120px, calc(100svh - 556px), 280px);
+    padding: var(--space-3);
+  }
+  .question.image-only .card-image {
+    font-size: clamp(4rem, 12svh, 7rem);
+  }
+  .question:not(.image-only) .card-image {
+    font-size: 2.75rem;
+  }
+  .options {
+    gap: var(--space-2);
+  }
+  .option {
+    min-height: 52px;
+    padding: var(--space-2) var(--space-3);
+  }
+  .answer-panel {
+    position: sticky;
+    bottom: 0;
+    align-self: end;
+    gap: var(--space-2);
+    margin-inline: calc(-1 * var(--space-4));
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--color-border);
+    border-radius: 18px 18px 0 0;
+    background: var(--color-surface);
+    box-shadow: 0 -8px 24px rgb(41 60 53 / 0.1);
+    animation: panel-in 200ms ease-out;
+  }
+  .answer-panel .feedback {
+    padding: var(--space-2) var(--space-3);
+    line-height: 1.45;
+  }
+  .answer-panel .ai-actions .hint {
+    display: none;
+  }
+  .quiz-setup,
+  .choice-grid {
+    gap: var(--space-2);
+  }
+  .result-summary {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .result-summary .button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .result-summary .button:last-child:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .result-summary .button.primary {
+    grid-column: 1 / -1;
+    min-height: 48px;
+  }
+
+  /* ===== Progres: ubin tiap topik digeser ke samping ===== */
+  .mosaic-grid {
+    grid-auto-columns: 88%;
+    grid-auto-flow: column;
+    align-items: start;
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--space-4));
+    padding: 0 var(--space-4) var(--space-3);
+    overflow-x: auto;
+    scroll-padding-inline: var(--space-4);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .mosaic-grid > * {
+    scroll-snap-align: start;
+  }
+  .mosaic-row {
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+  }
+}
+
+/* Ponsel kecil atau layar pendek */
+@media (max-width: 767px) and (max-height: 600px) {
+  .flashcard-face {
+    padding-block: var(--space-6);
+    gap: var(--space-2);
+  }
+  .flashcard .card-image {
+    font-size: 2.75rem;
+  }
+  .flip-hint {
+    display: none;
+  }
+}
+@media (max-width: 379px) {
+  .mastery-actions .icon {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .mastery-actions .button {
+    font-size: var(--text-xs);
+  }
+  /* Tanda centang dan silang tetap terlihat, dan teksnya tetap dibacakan */
+  .option-status {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer-panel {
+    animation: none;
+  }
+}
+@media (hover: none) and (min-width: 360px) {
+  .flip-hint::after {
+    content: ", geser untuk pindah";
+  }
+}
+
+/* Ponsel yang dipegang mendatar */
+@media (min-width: 768px) and (max-height: 500px) {
+  .page-header.compact {
+    display: none;
+  }
+  .nav-link,
+  .nav-link[data-secondary] {
+    height: 48px;
+  }
+  .app-nav {
+    padding-block: var(--space-2);
+  }
+  .app-nav-brand {
+    display: none;
+  }
+  .flashcard {
+    height: clamp(180px, calc(100svh - 180px), 280px);
+  }
+}

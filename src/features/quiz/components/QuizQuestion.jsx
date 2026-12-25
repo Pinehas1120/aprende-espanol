@@ -12,7 +12,10 @@ import { TypedAnswer } from "./TypedAnswer.jsx";
 
 function getVerdict({ card, option, isCorrect }) {
   if (isCorrect) return "¡Correcto! Jawabanmu benar.";
-  return `${option.isAlmost ? "Hampir! Periksa aksen atau ñ-nya." : "Belum tepat."} Jawaban benar: ${getAnswer(card)}`;
+  const answer = getAnswer(card);
+  // Bila sama dengan kata di baris berikutnya, jawabannya tidak ditulis dua kali
+  const correction = answer === card.spanish ? "" : ` ${answer}`;
+  return `${option.isAlmost ? "Hampir! Periksa aksen atau ñ-nya." : "Belum tepat."} Jawaban benar:${correction}`;
 }
 
 function Feedback({ result }) {
@@ -68,16 +71,19 @@ export function QuizQuestion({ quiz, isTyping }) {
       ) : (
         <ChoiceAnswer options={options} result={currentResult} onAnswer={quiz.answer} />
       )}
-      <div role="status">{currentResult && <Feedback result={currentResult} />}</div>
-      {currentResult && (
-        <>
-          <button type="button" className="button primary next-question" autoFocus onClick={quiz.next}>
-            {questionNumber < questionCount ? "Lanjut" : "Lihat hasil"}
-            <Icon name="next" />
-          </button>
-          <AiActions requests={[createAnswerRequest(currentResult)]} />
-        </>
-      )}
+      {/* Di ponsel, bagian ini menempel di bawah layar setelah soal dijawab */}
+      <div className="answer-panel">
+        <div role="status">{currentResult && <Feedback result={currentResult} />}</div>
+        {currentResult && (
+          <>
+            <button type="button" className="button primary next-question" autoFocus onClick={quiz.next}>
+              {questionNumber < questionCount ? "Lanjut" : "Lihat hasil"}
+              <Icon name="next" />
+            </button>
+            <AiActions requests={[createAnswerRequest(currentResult)]} />
+          </>
+        )}
+      </div>
     </div>
   );
 }

@@ -70,7 +70,7 @@ export function LessonsPage({ session }) {
 
   return (
     <>
-      <PageHeader title="Materi" description={topic.description} />
+      <PageHeader title="Materi" description={topic.description} isCompact />
       <TopicPicker session={session} />
       <InfoPanel key={topicId} title={`Ringkasan ${topic.name}`} html={getLessonHtml(topic.allCategoryId)} />
       <ol className="chapter-list">
