@@ -3,6 +3,7 @@ import { InfoPanel } from "../../../components/InfoPanel.jsx";
 import { ProgressBar } from "../../../components/ProgressBar.jsx";
 import { useKeyboardShortcuts } from "../../../hooks/useKeyboardShortcuts.js";
 import { AiActions, createCardRequest, createLessonRequest } from "../../ai-tutor/index.js";
+import { SpeakButtons, SpeechNotice } from "../../pronunciation/index.js";
 import { getCardDetailsHtml, getCardsByTopic, getLessonHtml, getTopic } from "../../vocabulary/index.js";
 import { CategoryFilter } from "./CategoryFilter.jsx";
 import { Flashcard } from "./Flashcard.jsx";
@@ -43,14 +44,19 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
             Acak
           </button>
         </div>
-        <Flashcard
-          card={card}
-          isFlipped={isFlipped}
-          isReversed={isReversed}
-          isKnown={Boolean(card && isKnown(card.id))}
-          mastery={mastery}
-          onFlip={flashcards.flip}
-        />
+        <div className="flashcard-with-audio">
+          <Flashcard
+            card={card}
+            isFlipped={isFlipped}
+            isReversed={isReversed}
+            isKnown={Boolean(card && isKnown(card.id))}
+            mastery={mastery}
+            onFlip={flashcards.flip}
+          />
+          {/* Hanya saat sisi Spanyol terlihat, supaya jawabannya tidak bocor */}
+          <SpeakButtons text={card?.spanish} hidden={isFlipped !== isReversed} />
+        </div>
+        <SpeechNotice />
         <div className="deck-navigation">
           <button type="button" className="button icon-only" aria-label="Sebelumnya" onClick={flashcards.previous}>
             <Icon name="previous" />
