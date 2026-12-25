@@ -71,6 +71,7 @@ export function createLessonRequest(topicId, categoryId) {
 
 function describeChoice({ option, isCorrect }) {
   if (isCorrect) return `${option.text} (benar)`;
+  if (option.isTyped) return `${option.text} (salah; diketik sendiri oleh siswa)`;
   return option.card
     ? `${option.text} (salah; artinya: ${option.card.indonesian})`
     : `${option.text} (salah; bisa jadi bentuk lain atau ejaan jebakan yang memang tidak ada)`;

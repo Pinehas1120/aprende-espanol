@@ -127,6 +127,7 @@ const serEstarUsageCards = () =>
         image,
         note,
         verb,
+        alsoAccepted: alsoAccepted ? [alsoAccepted] : [],
         question: {
           showImage: true,
           prompt: sentence,

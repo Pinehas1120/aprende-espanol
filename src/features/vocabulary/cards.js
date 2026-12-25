@@ -17,6 +17,8 @@ const toCard = (topicId) => (card) => ({
 
 /**
  * Satu database untuk flashcard dan kuis: kartu baru otomatis muncul di keduanya.
+ * Khusus kuis mengetik: `variants` menggantikan pemisahan "a / b" bila bagiannya tidak bisa berdiri sendiri,
+ * dan `alsoAccepted` berisi jawaban lain yang juga benar.
  * `question` hanya ada pada kartu Verbos dan Ser y estar. Kartu lain memakai gambar atau angkanya sebagai soal.
  */
 export const CARDS = [

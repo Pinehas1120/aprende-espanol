@@ -1,4 +1,6 @@
+import { SegmentedControl } from "../../../components/SegmentedControl.jsx";
 import { getCardsByCategory, getCardsByTopic, getChapters, getTopic } from "../../vocabulary/index.js";
+import { QUIZ_MODES } from "../utils/quizModes.js";
 
 function ChoiceGroup({ title, choices, onStart }) {
   return (
@@ -16,7 +18,7 @@ function ChoiceGroup({ title, choices, onStart }) {
   );
 }
 
-export function QuizSetup({ topicId, isKnown, onStart }) {
+export function QuizSetup({ topicId, mode, onModeChange, isKnown, onStart }) {
   const topicCards = getCardsByTopic(topicId);
   const byStatus = [
     { label: "Semua", cards: topicCards },
@@ -28,6 +30,15 @@ export function QuizSetup({ topicId, isKnown, onStart }) {
   return (
     <div className="quiz-setup">
       <h2>Kuis {getTopic(topicId).name}</h2>
+      <div className="quiz-mode">
+        <span className="field-label">Cara menjawab</span>
+        <SegmentedControl label="Cara menjawab" options={QUIZ_MODES} selected={mode} onSelect={onModeChange} />
+      </div>
+      {mode === "typing" && (
+        <p className="hint">
+          Ketik jawabannya sendiri. Aksen dan ñ ikut dinilai, huruf besar dan tanda baca tidak.
+        </p>
+      )}
       <ChoiceGroup title="Seluruh topik" choices={byStatus} onStart={onStart} />
       <ChoiceGroup title="Per bab" choices={byChapter} onStart={onStart} />
       <p className="hint">Hasil kuis memperbarui status hafal: benar → sudah hafal, salah → belum hafal.</p>

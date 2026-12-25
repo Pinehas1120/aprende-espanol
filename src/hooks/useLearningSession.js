@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useFlashcards } from "../features/flashcards/index.js";
 import { useSavedProgress } from "../features/progress/index.js";
+import { DEFAULT_QUIZ_MODE } from "../features/quiz/index.js";
 import { TOPICS } from "../features/vocabulary/index.js";
 import { useHashView } from "./useHashView.js";
 
@@ -11,6 +12,7 @@ export function useLearningSession(viewIds) {
   const [topicVisit, setTopicVisit] = useState(0);
   // Kartu untuk kuis yang langsung dimulai dari halaman lain, atau null untuk memilih materi dulu
   const [quizCards, setQuizCards] = useState(null);
+  const [quizMode, setQuizMode] = useState(DEFAULT_QUIZ_MODE);
   const progress = useSavedProgress();
   const flashcards = useFlashcards({ initialTopicId: topicId, knownCards: progress });
   const view = useHashView(viewIds, {
@@ -32,6 +34,8 @@ export function useLearningSession(viewIds) {
     visitKey: `${view.visit}-${topicVisit}`,
     topicId,
     quizCards,
+    quizMode,
+    setQuizMode,
     flashcards,
     isKnown: progress.isKnown,
     record: progress.record,

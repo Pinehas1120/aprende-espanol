@@ -8,6 +8,7 @@ Aplikasi flashcard dan kuis bahasa Spanyol (Spanyol Eropa) untuk penutur bahasa 
 - **Números**: 83 kartu angka, dari 0 sampai jutaan
 - **Verbos**: 108 kartu kata kerja kala kini (-ar, -er, -ir, tak beraturan, refleksif)
 - **Ser y estar**: 46 kartu konjugasi dan pemakaian ser / estar
+- **Kuis**: pilihan ganda atau mengetik jawaban sendiri, dengan aksen yang ikut dinilai
 - **Penjelasan AI** dan **Conversación**: membuka Claude di tab baru dengan pertanyaan yang sudah terisi
 
 Halamannya: Beranda, Materi, Flashcard, Kuis, Conversación, dan Progres. Tampilannya hanya mode terang dan menyesuaikan diri dari ponsel 320px sampai layar 1920px.
@@ -53,7 +54,7 @@ src/
   features/
     vocabulary/         database kartu, konjugasi, materi (data/ berisi kosakatanya)
     flashcards/         tumpukan kartu, filter, status hafal
-    quiz/               alur kuis, pembuatan soal dan pengecoh
+    quiz/               alur kuis, pembuatan soal, pengecoh, penilaian jawaban yang diketik
     progress/           progres tersimpan, akurasi, riwayat, bab lemah, ubin progres
     ai-tutor/           tombol dan prompt penjelasan AI
     conversation/       situasi dan prompt percakapan

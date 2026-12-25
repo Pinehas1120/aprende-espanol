@@ -273,6 +273,53 @@
   background: var(--color-error-dark);
   color: var(--color-text-on-dark);
 }
+.quiz-mode {
+  max-width: 420px;
+}
+.typed-answer {
+  display: grid;
+  gap: var(--space-3);
+}
+.typed-answer .field-label {
+  margin: 0;
+}
+.typed-input {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.typed-input.correct {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+.typed-input.wrong {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+}
+.letter-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.letter-row .button {
+  padding-inline: 0;
+  font-size: var(--text-lg);
+}
+.typed-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-3);
+}
+.typed-actions .button {
+  min-height: 52px;
+}
 .feedback {
   padding: var(--space-4);
   border-left: 4px solid var(--color-success);

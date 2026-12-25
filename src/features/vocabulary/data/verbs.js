@@ -57,7 +57,7 @@ export const INFINITIVES = {
     { spanish: "buscar", indonesian: "mencari", image: "🔍", note: "Tanpa kata depan untuk benda: busco un hotel" },
     { spanish: "pagar", indonesian: "membayar", image: "💳" },
     { spanish: "necesitar", indonesian: "membutuhkan", image: "🆘" },
-    { spanish: "mirar", indonesian: "melihat, memandang", image: "👀" },
+    { spanish: "mirar", indonesian: "melihat, memandang", image: "👀", alsoAccepted: ["ver"] },
     {
       spanish: "esperar",
       indonesian: "menunggu, berharap",
@@ -67,7 +67,13 @@ export const INFINITIVES = {
   ],
   "infinitive-er": [
     { spanish: "comer", indonesian: "makan", image: "🍽️", note: "Di Spanyol juga berarti makan siang" },
-    { spanish: "beber", indonesian: "minum", image: "🥤", note: "Di Amerika Latin lebih umum “tomar”" },
+    {
+      spanish: "beber",
+      indonesian: "minum",
+      image: "🥤",
+      note: "Di Amerika Latin lebih umum “tomar”",
+      alsoAccepted: ["tomar"],
+    },
     { spanish: "leer", indonesian: "membaca", image: "📖" },
     {
       spanish: "aprender",
@@ -75,7 +81,7 @@ export const INFINITIVES = {
       image: "🧠",
       note: "aprender = sampai menguasai; estudiar = kegiatan belajar",
     },
-    { spanish: "comprender", indonesian: "memahami, mengerti", image: "💡" },
+    { spanish: "comprender", indonesian: "memahami, mengerti", image: "💡", alsoAccepted: ["entender"] },
     { spanish: "vender", indonesian: "menjual", image: "🏷️" },
     { spanish: "creer", indonesian: "percaya, mengira", image: "🤔", note: "Creo que sí = saya rasa iya" },
     {
@@ -93,7 +99,13 @@ export const INFINITIVES = {
     { spanish: "subir", indonesian: "naik", image: "⬆️", note: "Juga berarti mengunggah (subir una foto)" },
     { spanish: "decidir", indonesian: "memutuskan", image: "⚖️" },
     { spanish: "compartir", indonesian: "berbagi", image: "🍕" },
-    { spanish: "asistir", indonesian: "menghadiri", image: "🎟️", note: "asistir a una clase. Bukan “mengasistensi”" },
+    {
+      spanish: "asistir",
+      indonesian: "menghadiri",
+      image: "🎟️",
+      note: "asistir a una clase. Bukan “mengasistensi”",
+      alsoAccepted: ["asistir a"],
+    },
   ],
 };
 
