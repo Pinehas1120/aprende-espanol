@@ -24,16 +24,23 @@ function withSubject({ subject, answer }) {
     .map((pronoun) => `${pronoun.trim()} ${answer}`);
 }
 
+/** Untuk kosakata perjalanan, "cuenta" diterima seperti "la cuenta". Artikel yang salah tetap salah. */
+const withoutArticle = (text) => text.replace(/^(el|la|los|las) /, "");
+
+/** Kalimat utuh sering bisa ditulis dengan cara lain, jadi hasil "salah" tidak selalu pasti. */
+export const isOpenEnded = (card) => ["statements", "questions"].includes(card.kind);
+
 /** Semua jawaban yang dianggap benar saat mengetik. Untuk "comer / almorzar", salah satunya cukup. */
 export function getAcceptedAnswers(card) {
   const answer = getAnswer(card);
-  return [
+  const accepted = [
     ...(card.variants ?? answer.split(SEPARATOR)),
     answer,
     card.spanish,
     ...(card.alsoAccepted ?? []),
     ...(card.question ? withSubject(card.question) : []),
   ];
+  return card.kind === "words" ? [...accepted, ...accepted.map(withoutArticle)] : accepted;
 }
 
 /**

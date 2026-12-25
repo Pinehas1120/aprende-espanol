@@ -42,6 +42,7 @@ export function useLearningSession(viewIds) {
     isSaved: progress.isSaved,
     recordAnswer: progress.recordAnswer,
     recordQuiz: progress.recordQuiz,
+    restoreProgress: progress.restore,
     openTopic,
     openView: (viewId) => {
       setQuizCards(null);

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { canSaveProgress, readProgress, watchProgress, writeProgress } from "../../../services/progressStorage.js";
+import { mergeRecords } from "../utils/mergeRecords.js";
 import { addAnswer, addQuiz, markCard, normalizeRecord } from "../utils/progressRecord.js";
 
 const load = () => normalizeRecord(readProgress());
@@ -23,6 +24,7 @@ export function useSavedProgress() {
       const base = latest.current.isSaved ? load() : latest.current.record;
       const record = change(base, new Date());
       show({ record, isSaved: writeProgress(record) });
+      return record;
     },
     [show],
   );
@@ -37,6 +39,7 @@ export function useSavedProgress() {
       setKnown: (cardId, isKnown) => update((record, now) => markCard(record, cardId, isKnown, now)),
       recordAnswer: (cardId, isCorrect) => update((record, now) => addAnswer(record, cardId, isCorrect, now)),
       recordQuiz: (quiz) => update((record, now) => addQuiz(record, quiz, now)),
+      restore: (backup) => update((record) => mergeRecords(record, backup)),
     };
   }, [state, update]);
 }

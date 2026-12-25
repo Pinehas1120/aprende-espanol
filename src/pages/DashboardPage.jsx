@@ -1,7 +1,7 @@
 import { Icon } from "../components/Icon.jsx";
 import { ProgressBar } from "../components/ProgressBar.jsx";
 import { ProgressRing } from "../components/ProgressRing.jsx";
-import { getAccuracy, getNextChapter, getProgress } from "../features/progress/index.js";
+import { getAccuracy, getNextChapter, getProgress, ReviewPanel } from "../features/progress/index.js";
 import { CARDS, getCardsByCategory, getCardsByTopic, TOPICS } from "../features/vocabulary/index.js";
 import { getSpanishGreeting } from "../utils/greeting.js";
 
@@ -90,6 +90,8 @@ export function DashboardPage({ session }) {
           {answered > 0 && <p>Akurasi kuis: {accuracy}%</p>}
         </div>
       </section>
+
+      <ReviewPanel record={record} onStart={session.startQuiz} />
 
       <section>
         <div className="section-heading">

@@ -1,6 +1,6 @@
 /* ===== Beranda ===== */
 .dashboard,
-.dashboard > section:not(.hero) {
+.dashboard > section:not(.hero, .review-panel) {
   display: grid;
   gap: var(--space-4);
 }
@@ -265,7 +265,9 @@
 .progress-panels:not(:empty) {
   margin-bottom: var(--space-4);
 }
-.progress-panels .panel:has(.weak-list) {
+.progress-panels .panel:has(.weak-list),
+.progress-panels .review-panel,
+.progress-panels .backup-panel {
   grid-column: 1 / -1;
 }
 .history-list {
@@ -289,6 +291,27 @@
 .history-list li > :nth-child(3) {
   grid-row: 1 / span 2;
   grid-column: 2;
+}
+.review-rule {
+  margin-top: var(--space-3);
+}
+.upcoming-list {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.upcoming-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+.backup-panel .button-row {
+  margin-top: var(--space-3);
+}
+.backup-panel [role="status"] > p {
+  margin: var(--space-3) 0 0;
 }
 .history-value {
   color: var(--color-primary);
@@ -316,6 +339,9 @@
   }
   .topic-grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .topic-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 768px) {
@@ -358,7 +384,10 @@
 }
 @media (min-width: 1280px) {
   .topic-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .topic-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
   .topic-card {
     grid-template-columns: 1fr;

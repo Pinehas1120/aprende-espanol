@@ -6,6 +6,7 @@ import { AiActions, createAnswerRequest } from "../../ai-tutor/index.js";
 import { SpeakButtons, SpeechNotice } from "../../pronunciation/index.js";
 import { isNumberCard } from "../../vocabulary/index.js";
 import { getAnswer } from "../utils/createQuestion.js";
+import { isOpenEnded, SKIPPED_ANSWER } from "../utils/typedAnswer.js";
 import { ChoiceAnswer } from "./ChoiceAnswer.jsx";
 import { TypedAnswer } from "./TypedAnswer.jsx";
 
@@ -15,7 +16,9 @@ function getVerdict({ card, option, isCorrect }) {
 }
 
 function Feedback({ result }) {
-  const { card, isCorrect } = result;
+  const { card, option, isCorrect } = result;
+  const mayBeRight =
+    !isCorrect && option.isTyped && option !== SKIPPED_ANSWER && !option.isAlmost && isOpenEnded(card);
   return (
     <div className={classNames("feedback", isCorrect ? "correct" : "wrong")}>
       <strong>
@@ -27,6 +30,7 @@ function Feedback({ result }) {
       </p>
       <SpeakButtons text={card.spanish} />
       <SpeechNotice onlyFailure />
+      {mayBeRight && <p className="hint">Kalimatmu mungkin juga benar. Aplikasi hanya mengenal beberapa cara menulisnya.</p>}
       {card.note && <small>{card.note}</small>}
     </div>
   );

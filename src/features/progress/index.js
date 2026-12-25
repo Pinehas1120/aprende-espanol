@@ -1,5 +1,7 @@
+export { BackupPanel } from "./components/BackupPanel.jsx";
 export { ChapterMosaic } from "./components/ChapterMosaic.jsx";
 export { QuizHistory } from "./components/QuizHistory.jsx";
+export { ReviewPanel } from "./components/ReviewPanel.jsx";
 export { StudyDays } from "./components/StudyDays.jsx";
 export { WeakCards } from "./components/WeakCards.jsx";
 export { WeakChapters } from "./components/WeakChapters.jsx";

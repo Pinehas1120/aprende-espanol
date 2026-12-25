@@ -1,9 +1,11 @@
 import { PageHeader } from "../components/PageHeader.jsx";
 import {
+  BackupPanel,
   ChapterMosaic,
   getAccuracy,
   getProgress,
   QuizHistory,
+  ReviewPanel,
   StudyDays,
   WeakCards,
   WeakChapters,
@@ -24,7 +26,7 @@ function SaveStatus({ isSaved }) {
     return (
       <p className="hint save-status">
         Progres tersimpan otomatis di browser ini. Laptop dan ponsel punya catatan sendiri-sendiri, dan menghapus data
-        browser juga menghapus progresnya.
+        browser juga menghapus progresnya, jadi unduh cadangan sesekali.
       </p>
     );
   }
@@ -55,10 +57,12 @@ export function ProgressPage({ session }) {
         <Stat label="Soal dijawab" value={answered} />
       </dl>
       <div className="progress-panels">
+        <ReviewPanel record={record} onStart={session.startQuiz} hasSchedule />
         <WeakCards record={record} onPractice={session.startQuiz} />
         <WeakChapters record={record} onStudy={session.studyCategory} />
         <StudyDays record={record} />
         <QuizHistory record={record} />
+        <BackupPanel record={record} onRestore={session.restoreProgress} />
       </div>
       <div className="mosaic-grid">
         {topics.map(({ topic, progress }) => (

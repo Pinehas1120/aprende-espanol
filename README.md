@@ -8,6 +8,7 @@ Aplikasi flashcard dan kuis bahasa Spanyol (Spanyol Eropa) untuk penutur bahasa 
 - **Números**: 83 kartu angka, dari 0 sampai jutaan
 - **Verbos**: 108 kartu kata kerja kala kini (-ar, -er, -ir, tak beraturan, refleksif)
 - **Ser y estar**: 46 kartu konjugasi dan pemakaian ser / estar
+- **De viaje**: 110 kartu perjalanan (restoran, transportasi, hotel, bertanya arah)
 - **Kuis**: pilihan ganda atau mengetik jawaban sendiri, dengan aksen yang ikut dinilai
 - **Penjelasan AI** dan **Conversación**: membuka Claude di tab baru dengan pertanyaan yang sudah terisi
 
@@ -15,7 +16,10 @@ Halamannya: Beranda, Materi, Flashcard, Kuis, Conversación, dan Progres. Tampil
 
 Tombol dengar di flashcard (dan setelah menjawab kuis) memakai suara Spanyol dari browser atau perangkat, dengan aksen Spanyol (`es-ES`) didahulukan. Suaranya berbeda-beda di tiap perangkat. Bila tidak ada suara bahasa Spanyol, aplikasi memberi tahu dan tidak memakai suara bahasa lain.
 
-Status "sudah hafal", jawaban kuis, dan riwayat belajar disimpan otomatis di browser (`localStorage`). Tidak ada data yang dikirim ke server, jadi progres tidak berpindah antarperangkat dan ikut hilang bila data browser dihapus.
+Status "sudah hafal", jawaban kuis, dan riwayat belajar disimpan otomatis di browser (`localStorage`). Tidak ada data yang dikirim ke server, jadi progres ikut hilang bila data browser dihapus.
+
+- **Ulangan terjadwal**: kartu yang salah diulang hari itu juga. Setiap kali benar pada waktunya, jaraknya menjadi 1, 3, 7, 14, 30, lalu 60 hari.
+- **Cadangkan dan pulihkan** (halaman Progres): progres diunduh sebagai berkas JSON dan digabungkan di perangkat lain. Hitungan jawaban diambil yang terbesar, bukan dijumlahkan, supaya cadangan yang sama tidak terhitung dua kali.
 
 ## Instalasi
 
@@ -58,12 +62,12 @@ src/
     flashcards/         tumpukan kartu, filter, status hafal
     quiz/               alur kuis, pembuatan soal, pengecoh, penilaian jawaban yang diketik
     pronunciation/      tombol dengar dan pemilihan suara Spanyol
-    progress/           progres tersimpan, akurasi, riwayat, bab lemah, ubin progres
+    progress/           progres tersimpan, akurasi, riwayat, bab lemah, jadwal ulangan, cadangan
     ai-tutor/           tombol dan prompt penjelasan AI
     conversation/       situasi dan prompt percakapan
   hooks/                hook React bersama; useLearningSession memegang keadaan semua halaman
   pages/                satu berkas untuk tiap halaman, didaftarkan di App.jsx
-  services/             tautan ke Claude, penyimpanan progres, dan suara di browser
+  services/             tautan ke Claude, penyimpanan progres, unduhan berkas, dan suara di browser
   styles/               token desain, font, gaya dasar, komponen, tata letak, halaman, fitur
   utils/                fungsi bantu murni
   main.jsx, App.jsx     titik masuk dan komponen utama
@@ -78,4 +82,5 @@ Semua warna, ukuran huruf, spasi, sudut, dan bayangan ada di `src/styles/tokens.
 
 1. Tambahkan kata di `src/features/vocabulary/data/`. Kartu otomatis muncul di flashcard dan kuis.
 2. Kata kerja tak beraturan harus didaftarkan di `src/features/vocabulary/conjugation.js`.
-3. Naikkan `EXPECTED_CARDS` di `tests/cards.test.js` dan jumlah kartu di README ini, lalu jalankan `npm test`.
+3. Kartu di `data/travel.js` dikelompokkan menurut jenis (kata, kalimat, pertanyaan). Isi `similarTo` bila artinya terlalu dekat dengan kartu lain.
+4. Naikkan `EXPECTED_CARDS` di `tests/cards.test.js` dan jumlah kartu di README ini, lalu jalankan `npm test`.

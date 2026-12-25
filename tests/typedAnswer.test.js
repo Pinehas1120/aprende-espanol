@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getAnswer } from "../src/features/quiz/utils/createQuestion.js";
+import { createQuestion, getAnswer } from "../src/features/quiz/utils/createQuestion.js";
 import { getAcceptedAnswers, gradeTypedAnswer } from "../src/features/quiz/utils/typedAnswer.js";
 import { CARDS, getCard } from "../src/features/vocabulary/index.js";
 
@@ -34,13 +34,21 @@ test("aksen gabungan dari papan ketik tertentu sama dengan aksen biasa", () => {
 });
 
 test("pilihan pengecoh tidak diterima sebagai jawaban", () => {
-  for (const card of CARDS.filter((item) => item.question)) {
-    for (const text of card.question.distractors) {
-      if (text === card.question.answer) continue;
-      if (card.alsoAccepted?.includes(text)) continue;
-      assert.ok(!gradeTypedAnswer(card, text).isCorrect, `${card.id}: ${text}`);
+  for (const card of CARDS) {
+    for (let sample = 0; sample < 20; sample++) {
+      for (const option of createQuestion(card).options.filter((item) => !item.isCorrect)) {
+        assert.ok(!gradeTypedAnswer(card, option.text).isCorrect, `${card.id}: ${option.text}`);
+      }
     }
   }
+});
+
+test("kosakata perjalanan boleh tanpa artikel, tetapi artikel yang salah tetap salah", () => {
+  assert.equal(grade("restaurant:la cuenta", "cuenta"), "benar");
+  assert.equal(grade("restaurant:la cuenta", "el cuenta"), "salah");
+  assert.equal(grade("transport:la estación", "estacion"), "hampir");
+  assert.equal(grade("directions:¿Dónde está la estación?", "donde esta la estación"), "hampir");
+  assert.equal(grade("directions:¿Dónde está la estación?", "dónde está la estación"), "benar");
 });
 
 test("salah satu dari dua kata cukup, tetapi potongannya tidak", () => {
