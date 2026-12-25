@@ -1,5 +1,5 @@
 import { shuffle } from "../../../utils/shuffle.js";
-import { getCardsByTopic, isNumberCard } from "../../vocabulary/index.js";
+import { getCardsByCategory, getCardsByTopic, isNumberCard, isTravelCard } from "../../vocabulary/index.js";
 import { misspellNumber } from "./numberSpelling.js";
 import { haveSimilarImages } from "./similarImages.js";
 
@@ -55,12 +55,22 @@ function routineDistractors(card) {
   return picked.map(cardOption);
 }
 
+const areSimilar = (a, b) => Boolean(a.similarTo?.includes(b.spanish) || b.similarTo?.includes(a.spanish));
+
+function travelDistractors(card) {
+  const candidates = getCardsByCategory(card.category).filter(
+    (other) => other.id !== card.id && other.kind === card.kind && !areSimilar(card, other),
+  );
+  return shuffle(candidates).slice(0, DISTRACTOR_COUNT).map(cardOption);
+}
+
 function questionDistractors({ answer, distractors, requiredDistractor }) {
   const candidates = [requiredDistractor, ...shuffle(distractors)].filter((text) => text && text !== answer);
   return [...new Set(candidates)].slice(0, DISTRACTOR_COUNT).map(textOption);
 }
 
 export function getDistractors(card) {
+  if (isTravelCard(card)) return travelDistractors(card);
   if (card.question) return questionDistractors(card.question);
   return isNumberCard(card) ? numberDistractors(card) : routineDistractors(card);
 }

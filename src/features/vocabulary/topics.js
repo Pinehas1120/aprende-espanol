@@ -65,6 +65,12 @@ export const TOPICS = [
       },
     ],
   ),
+  topic("travel", "De viaje", "travel-all", [
+    { id: "restaurant", label: "Restoran" },
+    { id: "transport", label: "Transportasi" },
+    { id: "hotel", label: "Hotel" },
+    { id: "directions", label: "Bertanya arah" },
+  ]),
 ];
 
 const TOPIC_BY_ID = new Map(TOPICS.map((item) => [item.id, item]));

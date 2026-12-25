@@ -8,7 +8,7 @@ Aplikasi React + Vite untuk satu pelajar bahasa Spanyol tingkat A1. Bahasa ibuny
 - Jangan membangun ulang dari nol. Jangan menghapus kartu, soal, atau fitur. Jelaskan perubahan struktur besar sebelum mengerjakannya.
 - Flashcard dan kuis memakai satu database, `CARDS` di `src/features/vocabulary/`.
 - Fitur lain mengimpor `vocabulary` hanya lewat `index.js`-nya. Tautan ke layanan luar hanya di `src/services/`.
-- Kuis La Rutina: soal hanya gambar, pilihan hanya bahasa Spanyol. Kuis Números: soal angka, pilihan ejaan Spanyol.
+- Kuis La Rutina: soal hanya gambar, pilihan hanya bahasa Spanyol. Kuis Números: soal angka, pilihan ejaan Spanyol. Kuis De viaje: soal arti Indonesia dan gambar, pilihan bahasa Spanyol yang sejenis.
 - Jangan memperlihatkan jawaban sebelum dipilih. Selalu 4 pilihan berbeda dengan tepat satu yang benar.
 - `InfoPanel` menampilkan HTML mentah. Isi hanya dengan data aplikasi, jangan teks dari pengguna atau AI.
 - Progres pengguna tersimpan di browser lewat `src/services/progressStorage.js`. Jangan mengubah kunci penyimpanan, bentuk datanya (`progressRecord.js`), id kategori, atau teks Spanyol sebuah kartu tanpa memindahkan data lama, karena id kartu dibentuk dari keduanya. Uji dengan memuat ulang halaman.

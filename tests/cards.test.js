@@ -5,7 +5,7 @@ import { haveSimilarImages } from "../src/features/quiz/utils/similarImages.js";
 import { CARDS, getCardsByCategory, getCardsByTopic, TOPICS } from "../src/features/vocabulary/index.js";
 
 // Naikkan saat menambah kartu, jangan diturunkan
-const EXPECTED_CARDS = { routine: 46, numbers: 83, verbs: 108, "ser-estar": 46 };
+const EXPECTED_CARDS = { routine: 46, numbers: 83, verbs: 108, "ser-estar": 46, travel: 110 };
 const QUESTION_SAMPLES = 50; // Pilihan kuis diacak, jadi tiap kartu diuji berulang kali
 
 test("jumlah kartu tiap topik tidak berkurang", () => {
@@ -42,6 +42,25 @@ test("setiap soal punya 4 pilihan berbeda dan tepat satu yang benar", () => {
         [getAnswer(card)],
       );
     }
+  }
+});
+
+test("pengecoh De viaje sejenis dan artinya tidak terlalu dekat dengan jawaban", () => {
+  for (const card of getCardsByTopic("travel")) {
+    for (let sample = 0; sample < QUESTION_SAMPLES; sample++) {
+      for (const { card: other, isCorrect } of createQuestion(card).options) {
+        if (isCorrect) continue;
+        assert.equal(other.kind, card.kind);
+        assert.ok(!card.similarTo?.includes(other.spanish) && !other.similarTo?.includes(card.spanish), card.id);
+      }
+    }
+  }
+});
+
+test("setiap similarTo menunjuk kartu yang ada di kategori yang sama", () => {
+  for (const card of getCardsByTopic("travel")) {
+    const siblings = getCardsByCategory(card.category).map((other) => other.spanish);
+    for (const spanish of card.similarTo ?? []) assert.ok(siblings.includes(spanish), `${card.id}: ${spanish}`);
   }
 });
 

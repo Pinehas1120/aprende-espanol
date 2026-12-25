@@ -340,6 +340,9 @@
   .topic-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .topic-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 768px) {
   .chapter-list,
@@ -381,7 +384,10 @@
 }
 @media (min-width: 1280px) {
   .topic-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .topic-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
   .topic-card {
     grid-template-columns: 1fr;
