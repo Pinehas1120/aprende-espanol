@@ -4,6 +4,7 @@ import { OptionButton } from "../../../components/OptionButton.jsx";
 import { ProgressBar } from "../../../components/ProgressBar.jsx";
 import { classNames } from "../../../utils/classNames.js";
 import { AiActions, createAnswerRequest } from "../../ai-tutor/index.js";
+import { SpeakButtons, SpeechNotice } from "../../pronunciation/index.js";
 import { getAnswer } from "../utils/createQuestion.js";
 
 const MARKERS = ["A", "B", "C", "D"];
@@ -25,6 +26,8 @@ function Feedback({ result }) {
       <p>
         <span lang="es">{card.spanish}</span> = {card.indonesian}
       </p>
+      <SpeakButtons text={card.spanish} />
+      <SpeechNotice onlyFailure />
       {card.note && <small>{card.note}</small>}
     </div>
   );
