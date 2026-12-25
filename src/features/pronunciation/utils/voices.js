@@ -8,6 +8,8 @@ const CHARACTER_VOICE = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/
 export const getVoiceLanguage = (voice) => voice.lang.replace("_", "-").toLowerCase();
 
 const isSpanish = (voice) => /^es(-|$)/.test(getVoiceLanguage(voice));
+// "in" adalah kode lama bahasa Indonesia, masih dipakai sebagian Android
+const isIndonesian = (voice) => /^(id|in)(-|$)/.test(getVoiceLanguage(voice));
 
 function scoreVoice(voice) {
   let score = getVoiceLanguage(voice) === SPAIN ? 100 : 0;
@@ -17,14 +19,20 @@ function scoreVoice(voice) {
   return score;
 }
 
-/** Suara Spanyol terbaik: aksen Spanyol dulu, lalu yang paling jernih. null bila tidak ada suara bahasa Spanyol. */
-export function chooseSpanishVoice(voices, { localOnly = false } = {}) {
-  const candidates = voices.filter((voice) => isSpanish(voice) && (!localOnly || voice.localService));
+function chooseVoice(voices, isLanguage, localOnly) {
+  const candidates = voices.filter((voice) => isLanguage(voice) && (!localOnly || voice.localService));
   return candidates.reduce(
     (best, voice) => (best && scoreVoice(best) >= scoreVoice(voice) ? best : voice),
     null,
   );
 }
+
+/** Suara Spanyol terbaik: aksen Spanyol dulu, lalu yang paling jernih. null bila tidak ada suara bahasa Spanyol. */
+export const chooseSpanishVoice = (voices, { localOnly = false } = {}) => chooseVoice(voices, isSpanish, localOnly);
+
+/** Suara Indonesia yang paling jernih, atau null. */
+export const chooseIndonesianVoice = (voices, { localOnly = false } = {}) =>
+  chooseVoice(voices, isIndonesian, localOnly);
 
 /** Garis miring antara pilihan kata dibaca sebagai jeda, bukan sebagai kata "barra". */
 export const toSpokenText = (spanish) => spanish.replace(/\s*\/\s*/g, ", ");

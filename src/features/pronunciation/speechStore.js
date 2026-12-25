@@ -1,5 +1,5 @@
 import { getVoices, isSpeechSupported, speak, watchVoices } from "../../services/speech.js";
-import { chooseSpanishVoice, getVoiceLanguage, SPAIN, toSpokenText } from "./utils/spanishVoice.js";
+import { chooseSpanishVoice, getVoiceLanguage, SPAIN, toSpokenText } from "./utils/voices.js";
 
 /**
  * Keadaan suara di perangkat ini:

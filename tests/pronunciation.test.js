@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chooseSpanishVoice, toSpokenText } from "../src/features/pronunciation/utils/spanishVoice.js";
+import { chooseSpanishVoice, toSpokenText } from "../src/features/pronunciation/utils/voices.js";
 import { CARDS } from "../src/features/vocabulary/index.js";
 
 const voice = (name, lang, localService = true) => ({ name, lang, localService, default: false });

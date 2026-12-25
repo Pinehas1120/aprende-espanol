@@ -1,8 +1,8 @@
 import { Icon } from "../components/Icon.jsx";
-import { InfoPanel } from "../components/InfoPanel.jsx";
 import { PageHeader } from "../components/PageHeader.jsx";
 import { ProgressBar } from "../components/ProgressBar.jsx";
 import { getNextChapter, getProgress } from "../features/progress/index.js";
+import { SpokenInfoPanel } from "../features/pronunciation/index.js";
 import { getCardsByCategory, getChapters, getLessonHtml, getTopic } from "../features/vocabulary/index.js";
 import { classNames } from "../utils/classNames.js";
 import { TopicPicker } from "./TopicPicker.jsx";
@@ -57,7 +57,7 @@ function ChapterCard({ number, category, isNext, session }) {
             Kuis
           </button>
         </div>
-        <InfoPanel title="Baca materi" html={getLessonHtml(category.id)} />
+        <SpokenInfoPanel title="Baca materi" html={getLessonHtml(category.id)} />
       </div>
     </li>
   );
@@ -72,7 +72,7 @@ export function LessonsPage({ session }) {
     <>
       <PageHeader title="Materi" description={topic.description} isCompact />
       <TopicPicker session={session} />
-      <InfoPanel key={topicId} title={`Ringkasan ${topic.name}`} html={getLessonHtml(topic.allCategoryId)} />
+      <SpokenInfoPanel key={topicId} title={`Ringkasan ${topic.name}`} html={getLessonHtml(topic.allCategoryId)} />
       <ol className="chapter-list">
         {getChapters(topicId).map((category, index) => (
           <ChapterCard

@@ -12,6 +12,7 @@ Aplikasi React + Vite untuk satu pelajar bahasa Spanyol tingkat A1. Bahasa ibuny
 - Kuis punya dua cara menjawab: pilihan ganda dan mengetik. Aturan pilihan di atas dan di bawah berlaku untuk pilihan ganda. Saat mengetik, soal La Rutina juga menampilkan artinya, dan salah aksen dihitung salah. Kartu dengan sinonim yang lazim diberi `alsoAccepted`; kartu seperti “coger / tomar el taxi” diberi `variants`. Kata De viaje boleh ditulis tanpa artikel.
 - Jangan memperlihatkan jawaban sebelum dipilih. Selalu 4 pilihan berbeda dengan tepat satu yang benar.
 - `InfoPanel` menampilkan HTML mentah. Isi hanya dengan data aplikasi, jangan teks dari pengguna atau AI.
+- Di `lessons.js` dan `grammarNotes.js`, apit teks Spanyol dengan `{ }` supaya dibacakan dengan suara Spanyol. Tabel `conjugationTable` sudah otomatis.
 - Progres pengguna tersimpan di browser lewat `src/services/progressStorage.js`. Jangan mengubah kunci penyimpanan, bentuk datanya (`progressRecord.js`), id kategori, atau teks Spanyol sebuah kartu tanpa memindahkan data lama, karena id kartu dibentuk dari keduanya. Uji dengan memuat ulang halaman.
 - Jadwal ulangan (`reviewSchedule.js`) dihitung dari `reviews`. Berkas cadangan memakai bentuk data yang sama, jadi cadangan lama harus tetap bisa dipulihkan.
 - Warna dan ukuran hanya dari `src/styles/tokens.css`. Aplikasi ini hanya punya mode terang.

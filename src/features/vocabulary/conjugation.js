@@ -67,5 +67,5 @@ export function conjugationTable(...verbs) {
       .join("");
     return `<tr><td>${person}</td>${cells}</tr>`;
   }).join("");
-  return `<div class="table-scroll"><table><tr><th></th>${header}</tr>${rows}</table></div>`;
+  return `<div class="table-scroll"><table lang="es"><tr><th></th>${header}</tr>${rows}</table></div>`;
 }

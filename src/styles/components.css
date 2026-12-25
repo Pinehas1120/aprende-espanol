@@ -314,6 +314,9 @@
 .info-panel > div {
   padding: 0 var(--space-4) var(--space-4);
 }
+.info-panel .narrate-button {
+  margin-bottom: var(--space-3);
+}
 .info-panel .table-scroll {
   overflow-x: auto;
 }

@@ -1,10 +1,9 @@
 import { Icon } from "../../../components/Icon.jsx";
-import { InfoPanel } from "../../../components/InfoPanel.jsx";
 import { ProgressBar } from "../../../components/ProgressBar.jsx";
 import { useKeyboardShortcuts } from "../../../hooks/useKeyboardShortcuts.js";
 import { useSwipe } from "../../../hooks/useSwipe.js";
 import { AiActions, createCardRequest, createLessonRequest } from "../../ai-tutor/index.js";
-import { SpeakButtons, SpeechNotice } from "../../pronunciation/index.js";
+import { SpeakButtons, SpeechNotice, SpokenInfoPanel } from "../../pronunciation/index.js";
 import { getCardDetailsHtml, getCardsByTopic, getLessonHtml, getTopic } from "../../vocabulary/index.js";
 import { CategoryFilter } from "./CategoryFilter.jsx";
 import { Flashcard } from "./Flashcard.jsx";
@@ -26,7 +25,7 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
     ArrowRight: flashcards.next,
     ArrowLeft: flashcards.previous,
     " ": (event) => {
-      if (event.target.closest?.(".ai-actions")) return;
+      if (event.target.closest?.(".ai-actions, .info-panel")) return;
       event.preventDefault();
       flashcards.flip();
     },
@@ -84,7 +83,7 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
             Sudah hafal
           </button>
         </div>
-        <InfoPanel
+        <SpokenInfoPanel
           key={`details-${card?.id}`}
           title="Catatan tata bahasa"
           html={card && getCardDetailsHtml(card)}
@@ -97,7 +96,7 @@ export function Flashcards({ topicId, flashcards, isKnown }) {
         <div className="footnote">
           Sudah hafal ({getTopic(topicId).name}): {knownCount} / {topicCards.length}
         </div>
-        <InfoPanel
+        <SpokenInfoPanel
           key={`lesson-${categoryId}-${mastery}`}
           title="Materi: rumus dan penjelasan"
           html={getLessonHtml(categoryId)}
