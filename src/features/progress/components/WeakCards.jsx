@@ -9,7 +9,7 @@ export function WeakCards({ record, onPractice }) {
   return (
     <section className="panel">
       <div className="section-heading">
-        <h2>Perlu diulang</h2>
+        <h2>Terakhir dijawab salah</h2>
         <button
           type="button"
           className="button primary"

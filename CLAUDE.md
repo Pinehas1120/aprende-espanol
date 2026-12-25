@@ -12,6 +12,7 @@ Aplikasi React + Vite untuk satu pelajar bahasa Spanyol tingkat A1. Bahasa ibuny
 - Jangan memperlihatkan jawaban sebelum dipilih. Selalu 4 pilihan berbeda dengan tepat satu yang benar.
 - `InfoPanel` menampilkan HTML mentah. Isi hanya dengan data aplikasi, jangan teks dari pengguna atau AI.
 - Progres pengguna tersimpan di browser lewat `src/services/progressStorage.js`. Jangan mengubah kunci penyimpanan, bentuk datanya (`progressRecord.js`), id kategori, atau teks Spanyol sebuah kartu tanpa memindahkan data lama, karena id kartu dibentuk dari keduanya. Uji dengan memuat ulang halaman.
+- Jadwal ulangan (`reviewSchedule.js`) dihitung dari `reviews`. Berkas cadangan memakai bentuk data yang sama, jadi cadangan lama harus tetap bisa dipulihkan.
 - Warna dan ukuran hanya dari `src/styles/tokens.css`. Aplikasi ini hanya punya mode terang.
 - Benar dan salah tidak boleh dibedakan dengan warna saja; selalu sertakan ikon atau teks.
 - Beranda dan Progres hanya menampilkan angka yang benar-benar dihitung aplikasi.
